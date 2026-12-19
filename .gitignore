@@ -1,0 +1,22 @@
+# Secrets and local environment
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+
+# Local Claude Code settings (per-user, not shared)
+.claude/settings.local.json
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Build and dependency output
+node_modules/
+__pycache__/
+*.pyc
+dist/
+build/
