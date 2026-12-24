@@ -44,13 +44,13 @@ stack:
 fabric.yaml
 CLAUDE.md
 konzeption/
+├── domain/                         # Fachlichkeit, technikfrei (Skill domain-model)
 ├── stories/<kontext>/<operation>/  # User Story und Akzeptanztests (Skill user-stories)
 ├── ux/<kontext>/                   # abgestimmte Bedienung: Seiten, Spezifikationen, Entwürfe (Skill ux-design)
 └── docs/
     ├── architektur/                # Kontextdiagramm und Bausteinsichten, aus dem Modell erzeugt (Skill architecture-docs)
     └── decisions/                  # Architekturentscheidungen (ADR), nummeriert
 umsetzung/
-├── domain/                         # Fachlichkeit, technikfrei (Skill domain-model)
 ├── contracts/openapi/              # API-Verträge, aus dem Modell abgeleitet (Skill rest-api-contract)
 ├── backend/                        # Code des Backend-Bindings (stack.backend.path)
 ├── frontend/                       # Code des Frontend-Bindings (stack.frontend.path)

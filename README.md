@@ -47,7 +47,7 @@ Im Projekt drei Dateien anlegen:
    Sobald die Fabrik in einem Git-Remote liegt, `"source": "directory"` durch `"source": "git"` mit `"url"` ersetzen.
 3. **`CLAUDE.md`**: kurzer Verweis auf `fabric.yaml` und den Prozess
 
-Dann `/discover` starten. Alles unter `umsetzung/domain/` entsteht im Dialog. `/design-context` legt außerdem je Operation eine User Story mit Gherkin-Akzeptanztests unter `konzeption/stories/<kontext>/<operation>/` an.
+Dann `/discover` starten. Alles unter `konzeption/domain/` entsteht im Dialog. `/design-context` legt außerdem je Operation eine User Story mit Gherkin-Akzeptanztests unter `konzeption/stories/<kontext>/<operation>/` an.
 
 **Reihenfolge:** `/discover` → `/design-context` → je Operation `/design-ux` und `/implement-slice` → `/verify`. In `/design-ux` stimmst du die Bedienung anhand klickbarer Entwürfe ab. Ohne deine Freigabe baut die Fabrik keine Oberfläche. Das Ergebnis liegt unter `konzeption/ux/<kontext>/`.
 
@@ -57,8 +57,8 @@ Dann `/discover` starten. Alles unter `umsetzung/domain/` entsteht im Dialog. `/
 
 | Verzeichnis | Inhalt |
 |---|---|
-| `konzeption/` | `docs/`, `stories/`, `ux/` |
-| `umsetzung/` | `domain/`, `contracts/`, `backend/`, `frontend/`, `e2e/` (Systemtests, optional) |
+| `konzeption/` | `domain/`, `stories/`, `ux/`, `docs/` |
+| `umsetzung/` | `contracts/`, `backend/`, `frontend/`, `e2e/` (Systemtests, optional) |
 
 `check_layout.py` prüft das bei jedem Sitzungsstart und in `/verify`.
 
@@ -66,8 +66,8 @@ Dann `/discover` starten. Alles unter `umsetzung/domain/` entsteht im Dialog. `/
 1. Laufende Server beenden, dann im Projekt-Root (nur vorhandene Verzeichnisse nennen):
    ```bash
    mkdir -p konzeption umsetzung
-   git mv docs stories ux konzeption/
-   git mv domain contracts backend frontend e2e umsetzung/
+   git mv domain docs stories ux konzeption/
+   git mv contracts backend frontend e2e umsetzung/
    ```
 2. In `fabric.yaml` jedem `path` `umsetzung/` voranstellen.
 3. Pfade in `.gitignore`, `CLAUDE.md`, `README.md`, Notizen und Kommentaren nachziehen. Verweise aus dem Code auf die Stories lauten jetzt `../../konzeption/stories/...`. Verweise zwischen Verzeichnissen innerhalb von `umsetzung/` bleiben gleich.
@@ -93,7 +93,7 @@ Dann `/discover` starten. Alles unter `umsetzung/domain/` entsteht im Dialog. `/
 ```bash
 scripts/check-layering.sh                                                    # Schichtregeln der Fabrik
 python3 process/skills/delivery-process/scripts/check_layout.py <projekt>       # Verzeichnisstruktur
-python3 method/skills/domain-model/scripts/validate_model.py <projekt>/umsetzung/domain/contexts
+python3 method/skills/domain-model/scripts/validate_model.py <projekt>/konzeption/domain/contexts
 python3 method/skills/ubiquitous-language/scripts/check_language.py <projekt>  # Fachsprache gegen das Glossar
 python3 method/skills/architecture-docs/scripts/generate_docs.py --check <projekt>  # Architekturdokumentation aktuell?
 claude plugin validate .                                                     # Plugin- und Marketplace-Manifeste

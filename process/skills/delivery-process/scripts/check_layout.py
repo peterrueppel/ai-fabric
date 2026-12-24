@@ -19,8 +19,8 @@ except ImportError as exc:  # pragma: no cover
 
 CODE = "umsetzung"
 LAYOUT = {
-    CODE: ("domain", "contracts", "backend", "frontend"),
-    "konzeption": ("docs", "stories", "ux"),
+    CODE: ("contracts", "backend", "frontend"),
+    "konzeption": ("domain", "docs", "stories", "ux"),
 }
 
 

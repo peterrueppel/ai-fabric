@@ -1,6 +1,6 @@
 {
   "name": "fabric-process",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "author": { "name": "peter" },
   "description": "Prozess der KI-Fabrik: Phasen, Quality Gates, Rollen-Agents, Commands und Projektprotokoll. Technik- und fachneutral."
 }

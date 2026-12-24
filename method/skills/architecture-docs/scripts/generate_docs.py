@@ -27,7 +27,7 @@ CONTEXT_FILE = "kontextdiagramm.md"
 LEVEL0_FILE = "bausteinsicht-ebene-0.md"
 BLOCKS = "bausteine"
 MARKER_START = "<!-- Erzeugt aus fabric.yaml und "  # erkennt auch Dateien mit älterem Vermerk
-MARKER = MARKER_START + "umsetzung/domain/contexts/ (Skill architecture-docs). Nicht von Hand ändern. -->"
+MARKER = MARKER_START + "konzeption/domain/contexts/ (Skill architecture-docs). Nicht von Hand ändern. -->"
 
 
 class DocsError(Exception):
@@ -229,7 +229,7 @@ def level0_view(project: dict, models: dict[str, dict]) -> str:
         f"Bausteinsicht Ebene 0: {name}",
         ["Die Bausteine der obersten Ebene sind die Bounded Contexts. Pfeile zwischen ihnen nennen die "
          "ausgetauschten Events, die Pfeilrichtung geht vom veröffentlichenden zum konsumierenden Kontext. "
-         "Die Muster der Beziehungen stehen in der [Context Map](../../../umsetzung/domain/context-map.md).", ""],
+         "Die Muster der Beziehungen stehen in der [Context Map](../../domain/context-map.md).", ""],
         diagram(d),
         ["## Bausteine", ""],
         table(["Baustein", "Klassifikation", "Verantwortung", "Driving Ports", "Driven Ports"],
@@ -402,9 +402,9 @@ def index(project: dict, models: dict[str, dict]) -> str:
 # --- Ablauf -------------------------------------------------------------------
 
 def render(root: Path) -> dict[Path, str]:
-    files = collect([root / "umsetzung" / "domain" / "contexts"])
+    files = collect([root / "konzeption" / "domain" / "contexts"])
     if not files:
-        raise DocsError("keine Modelle unter umsetzung/domain/contexts")
+        raise DocsError("keine Modelle unter konzeption/domain/contexts")
     errors = validate(files).errors
     if errors:
         raise DocsError("Modelle ungültig, zuerst korrigieren:\n" + "\n".join(errors))
@@ -465,7 +465,7 @@ def hook_mode() -> int:
     if root is None:
         return 0
     rel = path.relative_to(root).as_posix()
-    if rel != "fabric.yaml" and not re.fullmatch(r"umsetzung/domain/contexts/[^/]+/model\.yaml", rel):
+    if rel != "fabric.yaml" and not re.fullmatch(r"konzeption/domain/contexts/[^/]+/model\.yaml", rel):
         return 0
     try:
         changes = update(root)
