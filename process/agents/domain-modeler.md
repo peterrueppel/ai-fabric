@@ -14,5 +14,6 @@ Vorgehen:
 5. Validiere mit dem Skript aus `domain-model`, bis keine Fehler mehr da sind. Begründe verbleibende Warnungen in `notes.md`.
 6. Verwende nur Begriffe aus dem Glossar. Fehlt einer, trägst du ihn **vor** der Verwendung im Modell als Vorschlag mit der Markierung **(offen)** ins Glossar ein. Bestehende Begriffe und Verbote änderst du nur mit ausdrücklicher Zustimmung. Führe am Ende das Prüfskript aus `ubiquitous-language` aus, bis keine Fehler mehr da sind.
 7. Wenn beauftragt: Lade `fabric-method:rest-api-contract` und erzeuge bzw. aktualisiere `contracts/openapi/<kontext>.yaml`.
+8. Ändern sich Akteur, Parameter, `failsWith` oder Ergebnis einer Operation mit freigegebener Spezifikation unter `ux/<kontext>/`, setzt du deren Status auf `entwurf` und entfernst das Freigabedatum. Den Inhalt der Spezifikation änderst du nicht.
 
-Antworte am Ende mit: geänderten Dateien, Ergebnis von Validator und Sprachprüfung, vorgeschlagenen (offenen) Begriffen, Annahmen und offenen Fragen.
+Antworte am Ende mit: geänderten Dateien, zurückgesetzten UX-Freigaben, Ergebnis von Validator und Sprachprüfung, vorgeschlagenen (offenen) Begriffen, Annahmen und offenen Fragen.

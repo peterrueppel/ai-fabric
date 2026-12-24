@@ -1,5 +1,5 @@
 ---
-description: Phase 4, Modell, Build, Tests, Architekturregeln und Review für das ganze Projekt oder einen Kontext prüfen
+description: Phase 5, Modell, Build, Tests, Architekturregeln und Review für das ganze Projekt oder einen Kontext prüfen
 argument-hint: "[Kontext, optional]"
 ---
 

@@ -41,6 +41,7 @@ fabric.yaml
 CLAUDE.md
 domain/                      # Fachlichkeit, technikfrei (Skill domain-model)
 contracts/openapi/           # API-Verträge, aus dem Modell abgeleitet (Skill rest-api-contract)
+ux/<kontext>/                # abgestimmte Bedienung: Seiten, Spezifikationen, Entwürfe (Skill ux-design)
 <stack.backend.path>/        # Code des Backend-Bindings
 <stack.frontend.path>/       # Code des Frontend-Bindings
 docs/decisions/              # Architekturentscheidungen (ADR), nummeriert
@@ -52,22 +53,26 @@ docs/decisions/              # Architekturentscheidungen (ADR), nummeriert
 |---|---|---|---|
 | 1. Discover | `/discover` | Glossar, Context Map, Modellgerüst je Kontext | Fertig-Kriterien aus `ddd-strategic`; Validator und Sprachprüfung ohne Fehler |
 | 2. Design | `/design-context <Kontext>` | vollständiges `model.yaml`, Szenarien in `notes.md`, `contracts/openapi/<kontext>.yaml` | Validator und Sprachprüfung ohne Fehler, Warnungen begründet; keine offenen Begriffe; jeder Command hat Szenarien; API-Vertrag deckt alle exponierten Operationen ab |
-| 3. Implement | `/implement-slice <Kontext> <Operation>` | vertikaler Slice durch alle Rollen des Stacks | Tests grün; Architekturprüfung grün; Sprachprüfung ohne Fehler; jede geprüfte Invariante hat einen Test |
-| 4. Verify | `/verify` | Prüfbericht | Validator, Sprachprüfung, Build, Tests und Architekturprüfung aller Bindings grün; Review ohne offene Muss-Befunde |
+| 3. UX | `/design-ux <Kontext> <Operation>` | `ux/<kontext>/ux.md`, Spezifikation und Entwurf der Operation | Fertig-Kriterien aus `ux-design`; Sprachprüfung ohne Fehler; `ux.md` und Spezifikation vom Menschen freigegeben |
+| 4. Implement | `/implement-slice <Kontext> <Operation>` | vertikaler Slice durch alle Rollen des Stacks | Tests grün; Architekturprüfung grün; Sprachprüfung ohne Fehler; Oberfläche entspricht der UX-Spezifikation; jede geprüfte Invariante hat einen Test |
+| 5. Verify | `/verify` | Prüfbericht | Validator, Sprachprüfung, Build, Tests und Architekturprüfung aller Bindings grün; Review ohne offene Muss-Befunde |
 
-Phasen dürfen iterieren: Zeigt die Implementierung eine Modelllücke, **zuerst das Modell ändern** (Phase 2), dann den Code. Das Modell ist die Quelle der Wahrheit, Code folgt ihm.
+**Phase UX** läuft je Operation, unmittelbar vor deren Slice, und im Dialog mit dem Menschen statt in einem Agent. Sie entfällt für Operationen, die nur über Ports mit `actor: system` laufen, und für Projekte ohne Rolle `frontend`.
+
+Phasen dürfen iterieren: Zeigt UX oder Implementierung eine Modelllücke, **zuerst das Modell ändern** (Phase 2), dann den Code. Das Modell ist die Quelle der Wahrheit, UX-Spezifikation und Code folgen ihm. Zeigt die Implementierung eine **UX-Lücke** (fehlender Zustand, unklarer Ablauf), zuerst die Spezifikation in Phase 3 ändern und neu freigeben.
 
 ## Vertikaler Slice
 Ein Slice ist **eine** Operation eines Driving Ports (Command oder Query), durchgängig umgesetzt: Domäne → Anwendungsfall → Driven Adapter → API → Frontend, mit Tests auf jeder Ebene. Slices sind die Einheit für Planung, Review und Commit.
 
 ## Rollen (Agents dieses Plugins)
 - **domain-modeler**: arbeitet Modelle aus und prüft sie (Phase 2)
-- **implementer**: setzt einen Slice für genau eine Stack-Rolle um (Phase 3)
-- **reviewer**: prüft gegen Modell, Methodik und Vertrag (Phase 4), ändert selbst nichts
+- **implementer**: setzt einen Slice für genau eine Stack-Rolle um (Phase 4)
+- **reviewer**: prüft gegen Modell, Methodik, Vertrag und UX-Spezifikation (Phasen 4 und 5), ändert selbst nichts
 
 ## Regeln für jede Phase
 1. Vorher `fabric.yaml` lesen.
 2. Die in `method` gelisteten Skills sind maßgeblich für *wie modelliert und strukturiert* wird, das Binding für *wie es im Stack aussieht*.
 3. Entscheidungen, die vom Standard abweichen, als ADR unter `docs/decisions/` festhalten.
 4. Die Policy `fabric-method:ubiquitous-language` gilt in jeder Phase und unabhängig von der Liste `method`. „Sprachprüfung“ meint ihr Prüfskript. Über neue, geänderte und verbotene Begriffe entscheidet der Mensch.
-5. Commits pro Slice mit Nachricht `<kontext>: <Operation>`.
+5. `fabric-method:ux-design` gilt unabhängig von der Liste `method`, sobald der Stack eine Rolle `frontend` hat. Über die Freigabe entscheidet der Mensch, Agents setzen `status: freigegeben` nie.
+6. Commits pro Slice mit Nachricht `<kontext>: <Operation>`.

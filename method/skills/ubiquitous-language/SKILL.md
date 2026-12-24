@@ -5,7 +5,7 @@ description: "Policy für die Ubiquitous Language: Das Glossar ist verbindlich, 
 
 # Policy: Ubiquitous Language
 
-`domain/glossary.md` ist die **einzige Quelle** der Fachsprache. Sie gilt in Gesprächen, Modell, Szenarien, API-Vertrag, Code, Tests, Fehlermeldungen und Oberflächentexten. Die Policy gilt in jedem Fabrik-Projekt und ist nicht abwählbar.
+`domain/glossary.md` ist die **einzige Quelle** der Fachsprache. Sie gilt in Gesprächen, Modell, Szenarien, API-Vertrag, UX-Spezifikation, Code, Tests, Fehlermeldungen und Oberflächentexten. Die Policy gilt in jedem Fabrik-Projekt und ist nicht abwählbar.
 
 ## Regeln
 
@@ -15,7 +15,7 @@ description: "Policy für die Ubiquitous Language: Das Glossar ist verbindlich, 
 - **UL-4 Erst das Glossar, dann der Rest.** Fehlt ein Begriff, wird er zuerst im Glossar geklärt, dann im Modell und erst danach im Code verwendet.
 - **UL-5 Der Mensch entscheidet über Sprache.** Agents dürfen Begriffe vorschlagen, aber weder still einführen noch umdeuten, umbenennen oder ein Verbot aufheben. Vorschläge tragen im Glossar die Markierung **(offen)**, bis sie bestätigt sind. Offene Begriffe werden nicht implementiert.
 - **UL-6 Kontextgrenzen achten.** Es gilt die Bedeutung des eigenen Kontexts. Fremde Begriffe werden an der Grenze übersetzt (`integration.consumes[].translation`).
-- **UL-7 Umbenennen ist vollständig.** Glossar, Modell, Szenarien, API-Vertrag, Code, Tests und Texte ändern sich zusammen. Der alte Begriff wird verboten. Bei Published Language die Kompatibilität beachten.
+- **UL-7 Umbenennen ist vollständig.** Glossar, Modell, Szenarien, API-Vertrag, UX-Spezifikation, Code, Tests und Texte ändern sich zusammen. Der alte Begriff wird verboten. Bei Published Language die Kompatibilität beachten.
 
 ## Glossarformat
 

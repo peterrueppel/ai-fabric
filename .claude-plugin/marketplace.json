@@ -11,12 +11,12 @@
     {
       "name": "fabric-process",
       "source": "./process",
-      "description": "Prozess: Phasen, Rollen-Agents und Commands (discover, design-context, implement-slice, verify)"
+      "description": "Prozess: Phasen, Rollen-Agents und Commands (discover, design-context, design-ux, implement-slice, verify)"
     },
     {
       "name": "fabric-method",
       "source": "./method",
-      "description": "Methodik: DDD strategisch/taktisch, Ports & Adapters, neutrales Domänenmodell inkl. Schema und Validator"
+      "description": "Methodik: DDD strategisch/taktisch, Ports & Adapters, UX-Design, neutrales Domänenmodell inkl. Schema und Validator"
     },
     {
       "name": "tech-java-spring",

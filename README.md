@@ -15,13 +15,14 @@ Eine Sammlung von Claude-Code-Plugins, die **Prozess**, **Methodik** und **Techn
             ┌──────▼──────┐   ┌────┴──────────────────────────┐
  Projekt:   │ domain/*.yaml│──▶│ tech-java-spring, tech-angular │ ──▶ Code
             │ contracts/   │   │ (später: tech-react, tech-node-ts)
+            │ ux/          │   │
             └─────────────┘   └───────────────────────────────┘
 ```
 
 | Plugin | Inhalt | Kennt |
 |---|---|---|
-| `fabric-process` | Skill `delivery-process`; Agents `domain-modeler`, `implementer`, `reviewer`; Commands `/discover`, `/design-context`, `/implement-slice`, `/verify` | Methodik-Artefakte, `fabric.yaml` |
-| `fabric-method` | Skills `ddd-strategic`, `ddd-tactical`, `ubiquitous-language` (Policy, Prüfskript), `ports-adapters`, `domain-model` (Schema, Validator, Binding-Vertrag), `rest-api-contract`; Hooks validieren jedes geschriebene `model.yaml` und prüfen jede geschriebene Datei auf verbotene Begriffe | nichts |
+| `fabric-process` | Skill `delivery-process`; Agents `domain-modeler`, `implementer`, `reviewer`; Commands `/discover`, `/design-context`, `/design-ux`, `/implement-slice`, `/verify` | Methodik-Artefakte, `fabric.yaml` |
+| `fabric-method` | Skills `ddd-strategic`, `ddd-tactical`, `ubiquitous-language` (Policy, Prüfskript), `ports-adapters`, `domain-model` (Schema, Validator, Binding-Vertrag), `rest-api-contract`, `ux-design` (Seiten, Bedienung, Entwürfe); Hooks validieren jedes geschriebene `model.yaml` und prüfen jede geschriebene Datei auf verbotene Begriffe | nichts |
 | `tech-<binding>` | ein Skill `<binding>`, der alle 8 Abschnitte des Binding-Vertrags beantwortet, plus Vorlagen für die Architekturprüfung | Methodik |
 
 ## Ein Projekt an die Fabrik anschließen
@@ -47,6 +48,8 @@ Im Projekt drei Dateien anlegen:
 3. **`CLAUDE.md`**: kurzer Verweis auf `fabric.yaml` und den Prozess
 
 Dann `/discover` starten. Alles unter `domain/` entsteht im Dialog.
+
+**Reihenfolge:** `/discover` → `/design-context` → je Operation `/design-ux` und `/implement-slice` → `/verify`. In `/design-ux` stimmst du die Bedienung anhand klickbarer Entwürfe ab. Ohne deine Freigabe baut die Fabrik keine Oberfläche. Das Ergebnis liegt unter `ux/<kontext>/`.
 
 **Anderer Stack:** in `fabric.yaml` das Binding tauschen und das Plugin aktivieren. **Andere Domäne:** neues Projekt mit denselben drei Dateien.
 
