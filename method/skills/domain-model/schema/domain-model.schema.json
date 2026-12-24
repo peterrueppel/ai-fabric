@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai-fabric:domain-model:1",
+  "title": "Fabric-Domänenmodell eines Bounded Context (technikneutral)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "context", "aggregates"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "context": { "$ref": "#/$defs/PascalName", "description": "Name des Bounded Context" },
+    "description": { "type": "string" },
+    "classification": { "enum": ["core", "supporting", "generic"] },
+    "enums": { "type": "array", "items": { "$ref": "#/$defs/Enum" } },
+    "valueObjects": { "type": "array", "items": { "$ref": "#/$defs/ValueObject" } },
+    "aggregates": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/Aggregate" } },
+    "domainServices": { "type": "array", "items": { "$ref": "#/$defs/DomainService" } },
+    "readModels": { "type": "array", "items": { "$ref": "#/$defs/ReadModel" } },
+    "queries": { "type": "array", "items": { "$ref": "#/$defs/Query" } },
+    "ports": { "$ref": "#/$defs/Ports" },
+    "integration": { "$ref": "#/$defs/Integration" }
+  },
+  "$defs": {
+    "PascalName": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
+    "CamelName": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+    "ConstName": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" },
+    "TypeRef": {
+      "type": "string",
+      "description": "Primitiver Typ, Name eines Enums/Value Objects/Identity/Read Models, oder list<...> davon",
+      "pattern": "^(list<)?(string|text|integer|decimal|boolean|date|time|datetime|duration|uuid|[A-Z][A-Za-z0-9]*)(>)?$"
+    },
+    "Attribute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type"],
+      "properties": {
+        "name": { "$ref": "#/$defs/CamelName" },
+        "type": { "$ref": "#/$defs/TypeRef" },
+        "required": { "type": "boolean", "default": true },
+        "description": { "type": "string" }
+      }
+    },
+    "Attributes": { "type": "array", "items": { "$ref": "#/$defs/Attribute" } },
+    "Enum": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "values"],
+      "properties": {
+        "name": { "$ref": "#/$defs/PascalName" },
+        "description": { "type": "string" },
+        "values": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/ConstName" } }
+      }
+    },
+    "ValueObject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "attributes"],
+      "properties": {
+        "name": { "$ref": "#/$defs/PascalName" },
+        "description": { "type": "string" },
+        "attributes": { "$ref": "#/$defs/Attributes" },
+        "rules": { "type": "array", "items": { "type": "string" }, "description": "Selbstvalidierung bei Erzeugung" }
+      }
+    },
+    "Identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "$ref": "#/$defs/PascalName" },
+        "basedOn": { "enum": ["uuid", "string", "integer"], "default": "uuid" }
+      }
+    },
+    "Invariant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "rule"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^INV-[0-9]+$" },
+        "rule": { "type": "string" }
+      }
+    },
+    "Command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "$ref": "#/$defs/PascalName" },
+        "description": { "type": "string" },
+        "creates": { "type": "boolean", "default": false, "description": "true = erzeugt eine neue Aggregatinstanz (Factory)" },
+        "target": { "$ref": "#/$defs/PascalName", "description": "Ziel-Entity innerhalb des Aggregats (optional, nur zur Dokumentation)" },
+        "params": { "$ref": "#/$defs/Attributes" },
+        "returns": { "$ref": "#/$defs/TypeRef", "description": "Optionales Ergebnis, z. B. die Identity einer neu angelegten Entity" },
+        "checks": { "type": "array", "items": { "type": "string", "pattern": "^INV-[0-9]+$" } },
+        "emits": { "type": "array", "items": { "$ref": "#/$defs/PascalName" } },
+        "failsWith": { "type": "array", "items": { "$ref": "#/$defs/PascalName" }, "description": "Fachliche Fehler (Regelverletzungen)" }
+      }
+    },
+    "Event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "$ref": "#/$defs/PascalName" },
+        "description": { "type": "string" },
+        "attributes": { "$ref": "#/$defs/Attributes" }
+      }
+    },
+    "Entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "identity"],
+      "properties": {
+        "name": { "$ref": "#/$defs/PascalName" },
+        "description": { "type": "string" },
+        "identity": { "$ref": "#/$defs/Identity" },
+        "attributes": { "$ref": "#/$defs/Attributes" }
+      }
+    },
+    "Aggregate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "identity"],
+      "properties": {
+        "name": { "$ref": "#/$defs/PascalName" },
+        "description": { "type": "string" },
+        "identity": { "$ref": "#/$defs/Identity" },
+        "attributes": { "$ref": "#/$defs/Attributes" },
+        "entities": { "type": "array", "items": { "$ref": "#/$defs/Entity" } },
+        "invariants": { "type": "array", "items": { "$ref": "#/$defs/Invariant" } },
+        "commands": { "type": "array", "items": { "$ref": "#/$defs/Command" } },
+        "events": { "type": "array", "items": { "$ref": "#/$defs/Event" } }
+      }
+    },
+    "DomainService": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "description"],
+      "properties": {
+        "name": { "$ref": "#/$defs/PascalName" },
+        "description": { "type": "string" },
+        "usedBy": { "type": "array", "items": { "$ref": "#/$defs/PascalName" }, "description": "Commands, die den Service nutzen" }
+      }
+    },
+    "ReadModel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "attributes"],
+      "properties": {
+        "name": { "$ref": "#/$defs/PascalName" },
+        "description": { "type": "string" },
+        "attributes": { "$ref": "#/$defs/Attributes" }
+      }
+    },
+    "Query": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "returns"],
+      "properties": {
+        "name": { "$ref": "#/$defs/PascalName" },
+        "description": { "type": "string" },
+        "params": { "$ref": "#/$defs/Attributes" },
+        "returns": { "$ref": "#/$defs/TypeRef" },
+        "failsWith": { "type": "array", "items": { "$ref": "#/$defs/PascalName" } }
+      }
+    },
+    "DrivingPort": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "operations"],
+      "properties": {
+        "name": { "$ref": "#/$defs/PascalName" },
+        "description": { "type": "string" },
+        "actor": { "type": "string", "description": "Wer treibt den Port: Rolle (z. B. Kunde) oder 'system' für Integration" },
+        "operations": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/PascalName" }, "description": "Namen von Commands oder Queries" }
+      }
+    },
+    "PortOperation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "$ref": "#/$defs/CamelName" },
+        "description": { "type": "string" },
+        "params": { "$ref": "#/$defs/Attributes" },
+        "returns": { "$ref": "#/$defs/TypeRef" }
+      }
+    },
+    "DrivenPort": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "kind"],
+      "properties": {
+        "name": { "$ref": "#/$defs/PascalName" },
+        "kind": { "enum": ["repository", "gateway", "publisher"] },
+        "aggregate": { "$ref": "#/$defs/PascalName", "description": "Pflicht bei kind=repository" },
+        "description": { "type": "string" },
+        "operations": { "type": "array", "items": { "$ref": "#/$defs/PortOperation" }, "description": "Zusätzliche Operationen über die Standardoperationen hinaus" }
+      }
+    },
+    "Ports": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "driving": { "type": "array", "items": { "$ref": "#/$defs/DrivingPort" } },
+        "driven": { "type": "array", "items": { "$ref": "#/$defs/DrivenPort" } }
+      }
+    },
+    "Integration": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "publishes": { "type": "array", "items": { "$ref": "#/$defs/PascalName" }, "description": "Events, die als Published Language andere Kontexte erreichen" },
+        "consumes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["context", "event", "triggers"],
+            "properties": {
+              "context": { "$ref": "#/$defs/PascalName" },
+              "event": { "$ref": "#/$defs/PascalName" },
+              "triggers": { "$ref": "#/$defs/PascalName", "description": "Command dieses Kontexts, das ausgelöst wird" },
+              "translation": { "type": "string", "description": "Anti-Corruption-Layer: wie das fremde Event übersetzt wird" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

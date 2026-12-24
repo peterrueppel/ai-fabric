@@ -1,0 +1,12 @@
+---
+description: Phase 4, Modell, Build, Tests, Architekturregeln und Review für das ganze Projekt oder einen Kontext prüfen
+argument-hint: "[Kontext, optional]"
+---
+
+Phase **Verify**. Umfang: $ARGUMENTS (leer = ganzes Projekt)
+
+1. Lade `fabric-process:delivery-process` und `fabric-method:domain-model`. Lies `fabric.yaml`.
+2. Führe den Modell-Validator über `domain/contexts` aus.
+3. Lade für jede Stack-Rolle das Binding und führe dessen Befehle **build**, **test** und **architekturprüfung** im jeweiligen `path` aus.
+4. Starte den Agent **reviewer** für den Umfang.
+5. Berichte als Tabelle „Prüfung | Ergebnis | Details“ und darunter die Muss-Befunde. Nichts automatisch beheben, sondern die nächsten Schritte vorschlagen.

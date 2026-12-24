@@ -1,0 +1,72 @@
+---
+name: delivery-process
+description: Liefer-Prozess der KI-Fabrik mit Phasen, Quality Gates, Projekt-Layout und fabric.yaml (Auswahl von Methodik und Technik-Bindings). Nutzen zu Beginn jeder Fabrik-Arbeit in einem Projekt, um zu wissen, welche Phase ansteht und welche Skills und Bindings zu laden sind.
+---
+
+# Liefer-Prozess der KI-Fabrik
+
+Der Prozess kennt weder eine Fachdomäne noch eine Technik. Er steuert, **wann** welche Methodik-Skills und welche Technik-Bindings arbeiten und **woran** ein Schritt als fertig gilt.
+
+## fabric.yaml (im Projekt-Root)
+
+```yaml
+fabricVersion: 1
+project:
+  name: <name>
+  description: <ein Satz>
+method:                         # Skills aus dem Plugin fabric-method
+  - ddd-strategic
+  - ddd-tactical
+  - ports-adapters
+  - rest-api-contract
+architecture:
+  style: modular-monolith       # oder: services (ein Deployable je Kontext)
+stack:
+  backend:
+    binding: <binding>          # → Plugin tech-<binding>, Skill tech-<binding>:<binding>
+    path: backend
+    options: { ... }            # siehe Abschnitt „Optionen“ der SKILL.md des Bindings
+  frontend:
+    binding: <binding>
+    path: frontend
+    options: { ... }
+```
+
+**Binding auflösen:** Für `stack.<rolle>.binding: X` den Skill `X` aus dem Plugin `tech-X` laden. Ist das Plugin nicht installiert, abbrechen und darauf hinweisen. Nichts aus dem Gedächtnis improvisieren.
+
+## Projekt-Layout
+
+```
+fabric.yaml
+CLAUDE.md
+domain/                      # Fachlichkeit, technikfrei (Skill domain-model)
+contracts/openapi/           # API-Verträge, aus dem Modell abgeleitet (Skill rest-api-contract)
+<stack.backend.path>/        # Code des Backend-Bindings
+<stack.frontend.path>/       # Code des Frontend-Bindings
+docs/decisions/              # Architekturentscheidungen (ADR), nummeriert
+```
+
+## Phasen und Gates
+
+| Phase | Command | Ergebnis | Gate (alles muss erfüllt sein) |
+|---|---|---|---|
+| 1. Discover | `/discover` | Glossar, Context Map, Modellgerüst je Kontext | Fertig-Kriterien aus `ddd-strategic`; Validator ohne Fehler |
+| 2. Design | `/design-context <Kontext>` | vollständiges `model.yaml`, Szenarien in `notes.md`, `contracts/openapi/<kontext>.yaml` | Validator ohne Fehler, Warnungen begründet; jeder Command hat Szenarien; API-Vertrag deckt alle exponierten Operationen ab |
+| 3. Implement | `/implement-slice <Kontext> <Operation>` | vertikaler Slice durch alle Rollen des Stacks | Tests grün; Architekturprüfung grün; jede geprüfte Invariante hat einen Test |
+| 4. Verify | `/verify` | Prüfbericht | Validator, Build, Tests und Architekturprüfung aller Bindings grün; Review ohne offene Muss-Befunde |
+
+Phasen dürfen iterieren: Zeigt die Implementierung eine Modelllücke, **zuerst das Modell ändern** (Phase 2), dann den Code. Das Modell ist die Quelle der Wahrheit, Code folgt ihm.
+
+## Vertikaler Slice
+Ein Slice ist **eine** Operation eines Driving Ports (Command oder Query), durchgängig umgesetzt: Domäne → Anwendungsfall → Driven Adapter → API → Frontend, mit Tests auf jeder Ebene. Slices sind die Einheit für Planung, Review und Commit.
+
+## Rollen (Agents dieses Plugins)
+- **domain-modeler**: arbeitet Modelle aus und prüft sie (Phase 2)
+- **implementer**: setzt einen Slice für genau eine Stack-Rolle um (Phase 3)
+- **reviewer**: prüft gegen Modell, Methodik und Vertrag (Phase 4), ändert selbst nichts
+
+## Regeln für jede Phase
+1. Vorher `fabric.yaml` lesen.
+2. Die in `method` gelisteten Skills sind maßgeblich für *wie modelliert und strukturiert* wird, das Binding für *wie es im Stack aussieht*.
+3. Entscheidungen, die vom Standard abweichen, als ADR unter `docs/decisions/` festhalten.
+4. Commits pro Slice mit Nachricht `<kontext>: <Operation>`.

@@ -1,0 +1,67 @@
+# ai-fabric: KI-Fabrik für DDD-Softwaresysteme
+
+Eine Sammlung von Claude-Code-Plugins, die **Prozess**, **Methodik** und **Technik** strikt trennen. Die **Fachlichkeit** liegt nicht hier, sondern als Daten im jeweiligen Projekt.
+
+```
+            ┌──────────────────────────────┐
+            │  fabric-process              │  Phasen, Gates, Agents, Commands
+            └──────────────┬───────────────┘
+                           │ steuert
+            ┌──────────────▼───────────────┐
+            │  fabric-method               │  DDD, Ports & Adapters,
+            │  (technikfrei)               │  Modell-Schema, Validator, REST-Konventionen
+            └──────┬───────────────▲───────┘
+         erzeugt   │               │ Vertrag (tech-binding-contract.md)
+            ┌──────▼──────┐   ┌────┴──────────────────────────┐
+ Projekt:   │ domain/*.yaml│──▶│ tech-java-spring, tech-angular │ ──▶ Code
+            │ contracts/   │   │ (später: tech-react, tech-node-ts)
+            └─────────────┘   └───────────────────────────────┘
+```
+
+| Plugin | Inhalt | Kennt |
+|---|---|---|
+| `fabric-process` | Skill `delivery-process`; Agents `domain-modeler`, `implementer`, `reviewer`; Commands `/discover`, `/design-context`, `/implement-slice`, `/verify` | Methodik-Artefakte, `fabric.yaml` |
+| `fabric-method` | Skills `ddd-strategic`, `ddd-tactical`, `ports-adapters`, `domain-model` (Schema, Validator, Binding-Vertrag), `rest-api-contract`; Hook validiert jedes geschriebene `model.yaml` | nichts |
+| `tech-<binding>` | ein Skill `<binding>`, der alle 8 Abschnitte des Binding-Vertrags beantwortet, plus Vorlagen für die Architekturprüfung | Methodik |
+
+## Ein Projekt an die Fabrik anschließen
+
+Im Projekt drei Dateien anlegen:
+
+1. **`fabric.yaml`**: Stack und Methodik wählen (Format im Skill `delivery-process`)
+2. **`.claude/settings.json`**: Marketplace und Plugins aktivieren:
+   ```json
+   {
+     "extraKnownMarketplaces": {
+       "ai-fabric": { "source": { "source": "directory", "path": "/pfad/zu/ai-fabric" } }
+     },
+     "enabledPlugins": {
+       "fabric-process@ai-fabric": true,
+       "fabric-method@ai-fabric": true,
+       "tech-java-spring@ai-fabric": true,
+       "tech-angular@ai-fabric": true
+     }
+   }
+   ```
+   Sobald die Fabrik in einem Git-Remote liegt, `"source": "directory"` durch `"source": "git"` mit `"url"` ersetzen.
+3. **`CLAUDE.md`**: kurzer Verweis auf `fabric.yaml` und den Prozess
+
+Dann `/discover` starten. Alles unter `domain/` entsteht im Dialog.
+
+**Anderer Stack:** in `fabric.yaml` das Binding tauschen und das Plugin aktivieren. **Andere Domäne:** neues Projekt mit denselben drei Dateien.
+
+## Ein neues Technik-Binding bauen
+
+1. `tech/<binding>/.claude-plugin/plugin.json` und `tech/<binding>/skills/<binding>/SKILL.md` anlegen.
+2. Die SKILL.md beantwortet **alle** Abschnitte aus `method/skills/domain-model/tech-binding-contract.md`, unter denselben Überschriften.
+3. Eine Vorlage für die automatische Architekturprüfung unter `templates/` mitliefern.
+4. In `.claude-plugin/marketplace.json` eintragen.
+5. `scripts/check-layering.sh` ausführen.
+
+## Prüfen
+
+```bash
+scripts/check-layering.sh                                                    # Schichtregeln der Fabrik
+python3 method/skills/domain-model/scripts/validate_model.py <projekt>/domain/contexts
+claude plugin validate .                                                     # Plugin- und Marketplace-Manifeste
+```

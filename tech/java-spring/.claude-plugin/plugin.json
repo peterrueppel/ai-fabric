@@ -1,0 +1,6 @@
+{
+  "name": "tech-java-spring",
+  "version": "0.1.0",
+  "author": { "name": "peter" },
+  "description": "Technik-Binding der KI-Fabrik: setzt das neutrale Domänenmodell in Java mit Spring Boot um (Ports & Adapters, ArchUnit)."
+}

@@ -1,0 +1,32 @@
+{
+  "name": "ai-fabric",
+  "owner": {
+    "name": "peter"
+  },
+  "metadata": {
+    "description": "KI-Fabrik: Prozess, Methodik (DDD, Ports & Adapters) und Technik-Bindings als getrennte Plugins",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "fabric-process",
+      "source": "./process",
+      "description": "Prozess: Phasen, Rollen-Agents und Commands (discover, design-context, implement-slice, verify)"
+    },
+    {
+      "name": "fabric-method",
+      "source": "./method",
+      "description": "Methodik: DDD strategisch/taktisch, Ports & Adapters, neutrales Domänenmodell inkl. Schema und Validator"
+    },
+    {
+      "name": "tech-java-spring",
+      "source": "./tech/java-spring",
+      "description": "Technik-Binding: Backend in Java mit Spring Boot"
+    },
+    {
+      "name": "tech-angular",
+      "source": "./tech/angular",
+      "description": "Technik-Binding: Frontend in Angular mit TypeScript"
+    }
+  ]
+}
