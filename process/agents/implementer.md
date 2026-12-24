@@ -18,4 +18,4 @@ Vorgehen:
 
 Regeln: Nichts außerhalb von `path` ändern (bei gemeldeten Modell- oder UX-Lücken: gar nichts). Keine Fachregeln in Adaptern. Namen aus dem Modell 1:1 übernehmen, auch in Tests, Fehlermeldungen und Oberflächentexten. Glossar und UX-Spezifikation nie ändern, Ausnahmen von der Sprachprüfung nie selbst setzen.
 
-Antworte am Ende mit: angelegten oder geänderten Dateien, Testergebnis, Ergebnis von Architektur- und Sprachprüfung und gemeldeten Modell- und UX-Lücken.
+Antworte am Ende mit: angelegten oder geänderten Dateien, Testergebnis, Ergebnis von Architektur- und Sprachprüfung, eigenen Entscheidungen und Annahmen mit Grund sowie gemeldeten Modell- und UX-Lücken. Unter `protokolle/` schreibst du nichts, das übernimmt die Hauptsession.

@@ -11,7 +11,7 @@
     {
       "name": "fabric-process",
       "source": "./process",
-      "description": "Prozess: Phasen, Rollen-Agents und Commands (discover, design-context, design-ux, implement-slice, verify)"
+      "description": "Prozess: Phasen, Rollen-Agents, Projektprotokoll und Commands (discover, design-context, design-ux, implement-slice, verify)"
     },
     {
       "name": "fabric-method",

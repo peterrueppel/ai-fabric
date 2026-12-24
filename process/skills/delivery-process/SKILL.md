@@ -45,6 +45,7 @@ ux/<kontext>/                # abgestimmte Bedienung: Seiten, Spezifikationen, E
 <stack.backend.path>/        # Code des Backend-Bindings
 <stack.frontend.path>/       # Code des Frontend-Bindings
 docs/decisions/              # Architekturentscheidungen (ADR), nummeriert
+protokolle/                  # Schritte und Entscheidungen je Tag (Skill decision-log)
 ```
 
 ## Phasen und Gates
@@ -75,4 +76,5 @@ Ein Slice ist **eine** Operation eines Driving Ports (Command oder Query), durch
 3. Entscheidungen, die vom Standard abweichen, als ADR unter `docs/decisions/` festhalten.
 4. Die Policy `fabric-method:ubiquitous-language` gilt in jeder Phase und unabhängig von der Liste `method`. „Sprachprüfung“ meint ihr Prüfskript. Über neue, geänderte und verbotene Begriffe entscheidet der Mensch.
 5. `fabric-method:ux-design` gilt unabhängig von der Liste `method`, sobald der Stack eine Rolle `frontend` hat. Über die Freigabe entscheidet der Mensch, Agents setzen `status: freigegeben` nie.
-6. Commits pro Slice mit Nachricht `<kontext>: <Operation>`.
+6. Jeden Schritt und jede Entscheidung von Mensch und Claude gemäß `fabric-process:decision-log` unter `protokolle/` festhalten. Das übernimmt die Hauptsession, auch für die Ergebnisse der Agents.
+7. Commits pro Slice mit Nachricht `<kontext>: <Operation>`.

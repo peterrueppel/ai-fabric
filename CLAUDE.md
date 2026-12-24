@@ -16,6 +16,9 @@ Dieses Repo enthält die KI-Fabrik als Claude-Code-Plugin-Marketplace (siehe REA
 3. bei inkompatiblen Änderungen `schemaVersion` erhöhen,
 4. `version` in den betroffenen `plugin.json` erhöhen.
 
+## Protokoll
+Schritte und Entscheidungen an der Fabrik in `protokolle/<Datum>.md` festhalten, Format und Regeln in `process/skills/decision-log/SKILL.md`. Vor dem Commit schreiben. Ein Hook in `.claude/settings.json` erinnert daran.
+
 ## Vor jedem Commit
 ```bash
 scripts/check-layering.sh

@@ -54,7 +54,7 @@ python3 <dieses-skill-verzeichnis>/scripts/check_language.py <projektverzeichnis
 | Begriff im selben Kontext doppelt, Verbot widerspricht dem Glossar oder nennt keinen gültigen Ersatz | Fehler |
 | Value Object oder Enum fehlt im Glossar, Synonym im Glossar geduldet, Begriff offen, Ausnahme genutzt | Warnung |
 
-Fehler werden behoben. Warnungen werden bewusst entschieden und in `notes.md` begründet. Geprüft werden alle Textdateien, die die Versionsverwaltung nicht ignoriert, außer versteckten Verzeichnissen und dem Glossar selbst. Ein Hook prüft zusätzlich jede geschriebene Datei sofort.
+Fehler werden behoben. Warnungen werden bewusst entschieden und in `notes.md` begründet. Geprüft werden alle Textdateien, die die Versionsverwaltung nicht ignoriert, außer versteckten Verzeichnissen, dem Glossar selbst und `protokolle/` (dort werden verworfene Begriffe zitiert). Ein Hook prüft zusätzlich jede geschriebene Datei sofort.
 
 **Ausnahme:** Nur für Wörter, die ein Fremdsystem vorgibt, in derselben Zeile: `ubiquitous-language: erlaubt (<Grund>)`. Ein Grund ist Pflicht. Ausnahmen brauchen die Zustimmung des Menschen.
 

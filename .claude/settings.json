@@ -31,5 +31,27 @@
       "Bash(helm:*)",
       "Bash(terraform:*)"
     ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/process/skills/decision-log/scripts/log_hook.py\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/process/skills/decision-log/scripts/log_hook.py\""
+          }
+        ]
+      }
+    ]
   }
 }
