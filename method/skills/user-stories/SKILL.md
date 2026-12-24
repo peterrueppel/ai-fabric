@@ -1,6 +1,6 @@
 ---
 name: user-stories
-description: "User Stories mit Akzeptanztests in Gherkin unter stories/<kontext>/<operation>/: Ablage, Format und Regeln. Nutzen, wenn nach der Analyse Stories erstellt, geändert, umgesetzt oder geprüft werden."
+description: "User Stories mit Akzeptanztests in Gherkin unter konzeption/stories/<kontext>/<operation>/: Ablage, Format und Regeln. Nutzen, wenn nach der Analyse Stories erstellt, geändert, umgesetzt oder geprüft werden."
 ---
 
 # User Stories und Akzeptanztests
@@ -10,7 +10,7 @@ Eine Story beschreibt **eine Operation** eines Driving Ports (Command oder Query
 ## Ablage im Projekt
 
 ```
-stories/<kontext>/<operation>/
+konzeption/stories/<kontext>/<operation>/
 ├── story.md
 └── acceptance-tests/
     └── <operation>.feature

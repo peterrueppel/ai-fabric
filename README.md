@@ -13,15 +13,15 @@ Eine Sammlung von Claude-Code-Plugins, die **Prozess**, **Methodik** und **Techn
             └──────┬───────────────▲───────┘
          erzeugt   │               │ Vertrag (tech-binding-contract.md)
             ┌──────▼──────┐   ┌────┴──────────────────────────┐
- Projekt:   │ domain/*.yaml│──▶│ tech-java-spring, tech-angular │ ──▶ Code
-            │ contracts/   │   │ (später: tech-react, tech-node-ts)
-            │ ux/          │   │
+ Projekt:   │ Modell      │──▶│ tech-java-spring, tech-angular │ ──▶ Code
+            │ API-Vertrag │   │ (später: tech-react, tech-node-ts)
+            │ UX          │   │
             └─────────────┘   └───────────────────────────────┘
 ```
 
 | Plugin | Inhalt | Kennt |
 |---|---|---|
-| `fabric-process` | Skills `delivery-process`, `decision-log` (Projektprotokoll); Agents `domain-modeler`, `implementer`, `reviewer`; Commands `/discover`, `/design-context`, `/design-ux`, `/implement-slice`, `/verify`; Hook sichert das Protokoll ab | Methodik-Artefakte, `fabric.yaml` |
+| `fabric-process` | Skills `delivery-process`, `decision-log` (Projektprotokoll); Agents `domain-modeler`, `implementer`, `reviewer`; Commands `/discover`, `/design-context`, `/design-ux`, `/implement-slice`, `/verify`; Hooks sichern das Protokoll ab und prüfen beim Sitzungsstart das Projekt-Layout | Methodik-Artefakte, `fabric.yaml` |
 | `fabric-method` | Skills `ddd-strategic`, `ddd-tactical`, `ubiquitous-language` (Policy, Prüfskript), `ports-adapters`, `domain-model` (Schema, Validator, Binding-Vertrag), `rest-api-contract`, `ux-design` (Seiten, Bedienung, Entwürfe), `user-stories` (Stories mit Gherkin-Akzeptanztests), `architecture-docs` (erzeugte Architekturdokumentation); Hooks validieren jedes geschriebene `model.yaml`, erzeugen daraus die Dokumentation neu und prüfen jede geschriebene Datei auf verbotene Begriffe | nichts |
 | `tech-<binding>` (Rollen backend, frontend, systemtest) | ein Skill `<binding>`, der alle 8 Abschnitte des Binding-Vertrags beantwortet, plus Vorlagen für Architekturprüfung und Akzeptanztests | Methodik |
 
@@ -47,11 +47,32 @@ Im Projekt drei Dateien anlegen:
    Sobald die Fabrik in einem Git-Remote liegt, `"source": "directory"` durch `"source": "git"` mit `"url"` ersetzen.
 3. **`CLAUDE.md`**: kurzer Verweis auf `fabric.yaml` und den Prozess
 
-Dann `/discover` starten. Alles unter `domain/` entsteht im Dialog. `/design-context` legt außerdem je Operation eine User Story mit Gherkin-Akzeptanztests unter `stories/<kontext>/<operation>/` an.
+Dann `/discover` starten. Alles unter `umsetzung/domain/` entsteht im Dialog. `/design-context` legt außerdem je Operation eine User Story mit Gherkin-Akzeptanztests unter `konzeption/stories/<kontext>/<operation>/` an.
 
-**Reihenfolge:** `/discover` → `/design-context` → je Operation `/design-ux` und `/implement-slice` → `/verify`. In `/design-ux` stimmst du die Bedienung anhand klickbarer Entwürfe ab. Ohne deine Freigabe baut die Fabrik keine Oberfläche. Das Ergebnis liegt unter `ux/<kontext>/`.
+**Reihenfolge:** `/discover` → `/design-context` → je Operation `/design-ux` und `/implement-slice` → `/verify`. In `/design-ux` stimmst du die Bedienung anhand klickbarer Entwürfe ab. Ohne deine Freigabe baut die Fabrik keine Oberfläche. Das Ergebnis liegt unter `konzeption/ux/<kontext>/`.
 
-**Architekturdokumentation:** Unter `docs/architektur/` liegen Kontextdiagramm, Bausteinsicht Ebene 0 und je Bounded Context eine Bausteinsicht mit Kernklassen und allen Ports. Sie wird aus dem Modell erzeugt und bei jeder Modelländerung aktualisiert. Nicht von Hand ändern. Für ein bestehendes Projekt einmal das Skript unter „Prüfen“ ohne `--check` ausführen.
+**Architekturdokumentation:** Unter `konzeption/docs/architektur/` liegen Kontextdiagramm, Bausteinsicht Ebene 0 und je Bounded Context eine Bausteinsicht mit Kernklassen und allen Ports. Sie wird aus dem Modell erzeugt und bei jeder Modelländerung aktualisiert. Nicht von Hand ändern. Für ein bestehendes Projekt einmal das Skript unter „Prüfen“ ohne `--check` ausführen.
+
+**Verzeichnisstruktur:** In jedem Projekt gleich und nicht konfigurierbar. Im Root bleiben nur `fabric.yaml`, `CLAUDE.md`, `README.md` und `protokolle/`.
+
+| Verzeichnis | Inhalt |
+|---|---|
+| `konzeption/` | `docs/`, `stories/`, `ux/` |
+| `umsetzung/` | `domain/`, `contracts/`, `backend/`, `frontend/`, `e2e/` (Systemtests, optional) |
+
+`check_layout.py` prüft das bei jedem Sitzungsstart und in `/verify`.
+
+**Bestehendes Projekt umstellen:**
+1. Laufende Server beenden, dann im Projekt-Root (nur vorhandene Verzeichnisse nennen):
+   ```bash
+   mkdir -p konzeption umsetzung
+   git mv docs stories ux konzeption/
+   git mv domain contracts backend frontend e2e umsetzung/
+   ```
+2. In `fabric.yaml` jedem `path` `umsetzung/` voranstellen.
+3. Pfade in `.gitignore`, `CLAUDE.md`, `README.md`, Notizen und Kommentaren nachziehen. Verweise aus dem Code auf die Stories lauten jetzt `../../konzeption/stories/...`. Verweise zwischen Verzeichnissen innerhalb von `umsetzung/` bleiben gleich.
+4. Bleiben im Root ignorierte Reste (Build-Ergebnisse, installierte Pakete) zurück, diese entfernen und neu erzeugen.
+5. Architekturdokumentation neu erzeugen, dann `/verify`. Alte Protokolleinträge bleiben unverändert.
 
 **Protokoll:** Jeder Schritt und jede Entscheidung, deine wie die von Claude, steht mit Alternativen und Grund in `protokolle/<Datum>.md` im Projekt. Das gilt automatisch, sobald `fabric-process` aktiv ist und eine `fabric.yaml` existiert. Dieses Repo führt selbst ein Protokoll, der Hook ist dafür in `.claude/settings.json` eingebunden.
 
@@ -71,7 +92,8 @@ Dann `/discover` starten. Alles unter `domain/` entsteht im Dialog. `/design-con
 
 ```bash
 scripts/check-layering.sh                                                    # Schichtregeln der Fabrik
-python3 method/skills/domain-model/scripts/validate_model.py <projekt>/domain/contexts
+python3 process/skills/delivery-process/scripts/check_layout.py <projekt>       # Verzeichnisstruktur
+python3 method/skills/domain-model/scripts/validate_model.py <projekt>/umsetzung/domain/contexts
 python3 method/skills/ubiquitous-language/scripts/check_language.py <projekt>  # Fachsprache gegen das Glossar
 python3 method/skills/architecture-docs/scripts/generate_docs.py --check <projekt>  # Architekturdokumentation aktuell?
 claude plugin validate .                                                     # Plugin- und Marketplace-Manifeste

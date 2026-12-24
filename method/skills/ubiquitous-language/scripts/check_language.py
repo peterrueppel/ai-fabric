@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prüft ein Fabrik-Projekt gegen seine Ubiquitous Language (domain/glossary.md).
+"""Prüft ein Fabrik-Projekt gegen seine Ubiquitous Language (umsetzung/domain/glossary.md).
 
 Aufruf:
   check_language.py [projektverzeichnis]   # Fehler -> Exit 1
@@ -22,7 +22,7 @@ except ImportError as exc:  # pragma: no cover
     print(f"check_language: benötigt pyyaml ({exc})", file=sys.stderr)
     sys.exit(0 if "--hook" in sys.argv else 1)
 
-GLOSSARY = Path("domain/glossary.md")
+GLOSSARY = Path("umsetzung/domain/glossary.md")
 LOG_DIR = "protokolle"  # Protokolle zitieren verworfene Begriffe und werden nicht nachträglich geändert
 UMLAUTS = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue", "ß": "ss"})
 WORD_RE = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|[0-9]+")
@@ -155,7 +155,7 @@ def add_ban(g: Glossary, row: dict[str, str], where: str, no: int) -> None:
 
 
 def project_contexts(root: Path) -> set[str]:
-    base = root / "domain" / "contexts"
+    base = root / "umsetzung" / "domain" / "contexts"
     return {term_key(p.name) for p in base.iterdir() if p.is_dir()} if base.is_dir() else set()
 
 
@@ -220,7 +220,7 @@ def check_model(root: Path, rel: Path, g: Glossary) -> None:
 
 
 def is_model(rel: Path) -> bool:
-    return rel.name == "model.yaml" and rel.parts[:2] == ("domain", "contexts")
+    return rel.name == "model.yaml" and rel.parts[:3] == ("umsetzung", "domain", "contexts")
 
 
 def is_hidden(rel: Path) -> bool:

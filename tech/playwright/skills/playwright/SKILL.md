@@ -20,12 +20,12 @@ Werte aus den Szenarien werden so eingegeben und geprüft, wie die UX-Spezifikat
 ├── schritte/
 │   ├── test.ts                    # createBdd, Zurücksetzen vor jedem Szenario
 │   └── {ctx}/{thema}.ts           # Schrittdefinitionen
-└── seiten/{ctx}/{seite}.ts        # Seitenobjekte je Seite aus ux/{ctx}/ux.md
+└── seiten/{ctx}/{seite}.ts        # Seitenobjekte je Seite aus konzeption/ux/{ctx}/ux.md
 ```
 
 | Quelle | Konstrukt |
 |---|---|
-| Story der Operation | Eintrag `'{ctx}/{op}'` in `stories` in `playwright.config.ts`. Die Feature-Dateien bleiben unter `stories/` und werden nicht geändert |
+| Story der Operation | Eintrag `'{ctx}/{op}'` in `stories` in `playwright.config.ts`. Die Feature-Dateien bleiben unter `konzeption/stories/` und werden nicht geändert |
 | Schritt | `Given` / `When` / `Then` aus `schritte/test.ts`; die deutschen Schlüsselwörter passen dazu |
 | Seite der UX-Spezifikation | Seitenobjekt. Elemente nur über Rolle, Beschriftung und sichtbaren Text (`getByRole`, `getByLabel`, `getByText`), keine CSS-Selektoren, keine Test-IDs. Lässt sich ein Element so nicht finden, ist das eine Lücke der Oberfläche: melden |
 | `failsWith`-Fehler | `Dann ... "X" abgelehnt` prüft den Text, den die UX-Spezifikation für `X` vorgibt |
@@ -44,7 +44,7 @@ Ein Unterordner je Bounded Context in `schritte/` und `seiten/`. Szenarien, die 
 
 ## 5. API-Vertrag
 
-Aufrufe für Ausgangslage und `actor: system` halten sich exakt an `contracts/openapi/{ctx}.yaml`.
+Aufrufe für Ausgangslage und `actor: system` halten sich exakt an `umsetzung/contracts/openapi/{ctx}.yaml`.
 
 ## 6. Tests
 

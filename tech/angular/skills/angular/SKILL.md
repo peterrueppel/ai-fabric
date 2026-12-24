@@ -5,7 +5,7 @@ description: Technik-Binding "angular" (Rolle frontend). Setzt Driving Ports mit
 
 # Binding angular (Rolle: frontend)
 
-Erfüllt den Vertrag `tech-binding-contract.md` aus dem Skill `fabric-method:domain-model`. Platzhalter: `{ctx}` = Kontext kleingeschrieben, `{Port}` = Name des Driving Ports, `{op}` = kebab-case der Operation, `{seite}` = kebab-case des Seitennamens aus `ux/{ctx}/ux.md`.
+Erfüllt den Vertrag `tech-binding-contract.md` aus dem Skill `fabric-method:domain-model`. Platzhalter: `{ctx}` = Kontext kleingeschrieben, `{Port}` = Name des Driving Ports, `{op}` = kebab-case der Operation, `{seite}` = kebab-case des Seitennamens aus `konzeption/ux/{ctx}/ux.md`.
 
 Grundhaltung: Das Frontend ist ein **Driving Adapter** des Backends. Fachregeln (Invarianten) werden im Backend durchgesetzt. Das Frontend darf sie nur zur Benutzerführung vorab prüfen und muss mit dem 409-Fehler trotzdem umgehen können. Innen gilt trotzdem Ports & Adapters: UI → Anwendung → Port ← HTTP-Adapter.
 
@@ -39,10 +39,10 @@ src/app/
     │   ├── {port}.port.ts                 # abstract class {Port}Port, eine Methode je Operation (Promise oder Observable)
     │   └── {port}.facade.ts               # @Injectable, Zustand als Signals, ruft den Port, übersetzt Fehler
     ├── adapter/http/
-    │   ├── api.d.ts                       # aus contracts/openapi/{ctx}.yaml generiert, nie von Hand ändern
+    │   ├── api.d.ts                       # aus umsetzung/contracts/openapi/{ctx}.yaml generiert, nie von Hand ändern
     │   └── {port}.http-adapter.ts         # extends {Port}Port, HttpClient, DTO ↔ Domäne
     └── ui/
-        ├── {seite}-page/                  # eine geroutete Seite je Eintrag unter „Seiten“ in ux/{ctx}/ux.md
+        ├── {seite}-page/                  # eine geroutete Seite je Eintrag unter „Seiten“ in konzeption/ux/{ctx}/ux.md
         └── components/                    # präsentationale Komponenten (input()/output(), keine Services), z. B. {op}-form für Operationen ohne eigene Seite
 ```
 
@@ -67,7 +67,7 @@ Vorlage `templates/eslint.boundaries.mjs` in die ESLint-Flat-Config übernehmen 
 Verstöße sind Fehler, der Lint-Lauf gehört zur Architekturprüfung. Die Vorlage folgt der Konfigurationssyntax von eslint-plugin-boundaries 5. Bei einer anderen Plugin-Version die Syntax anpassen, die Regeln aber nicht lockern.
 
 ## 4. Schnitt der Oberfläche
-Ein Ordner und ein lazy geladener Routenbereich je Bounded Context (`/{ctx}/...`). Kontextübergreifende Navigation nur über Routen, nie über Imports. Innerhalb des Kontexts bestimmt die UX-Spezifikation (Skill `fabric-method:ux-design`) Seiten und Navigation. Eine Seite darf mehrere Facades ihres Kontexts nutzen. Der HTML-Entwurf unter `ux/{ctx}/` ist keine Codevorlage, umgesetzt wird mit den Bausteinen aus `options.ui` und `shared/`.
+Ein Ordner und ein lazy geladener Routenbereich je Bounded Context (`/{ctx}/...`). Kontextübergreifende Navigation nur über Routen, nie über Imports. Innerhalb des Kontexts bestimmt die UX-Spezifikation (Skill `fabric-method:ux-design`) Seiten und Navigation. Eine Seite darf mehrere Facades ihres Kontexts nutzen. Der HTML-Entwurf unter `konzeption/ux/{ctx}/` ist keine Codevorlage, umgesetzt wird mit den Bausteinen aus `options.ui` und `shared/`.
 
 ## 5. API-Vertrag
 - `npx openapi-typescript ../contracts/openapi/{ctx}.yaml -o src/app/{ctx}/adapter/http/api.d.ts` (Pfad relativ zu `stack.frontend.path` anpassen). Nach jeder Vertragsänderung neu generieren.
@@ -87,7 +87,7 @@ Ein Ordner und ein lazy geladener Routenbereich je Bounded Context (`/{ctx}/...`
 
 Testrunner: der Standard der eingesetzten Angular-CLI-Version.
 
-**Akzeptanztests:** Dieses Binding führt die Feature-Dateien unter `stories/` nicht selbst aus. Durch die Oberfläche laufen sie in der Rolle `systemtest`. Dafür müssen Bedienelemente über Rolle und Beschriftung auffindbar sein und Meldungen den Texten der UX-Spezifikation entsprechen.
+**Akzeptanztests:** Dieses Binding führt die Feature-Dateien unter `konzeption/stories/` nicht selbst aus. Durch die Oberfläche laufen sie in der Rolle `systemtest`. Dafür müssen Bedienelemente über Rolle und Beschriftung auffindbar sein und Meldungen den Texten der UX-Spezifikation entsprechen.
 
 ## 7. Projektgerüst und Befehle
 

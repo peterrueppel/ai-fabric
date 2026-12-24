@@ -5,7 +5,7 @@ description: "Policy für die Ubiquitous Language: Das Glossar ist verbindlich, 
 
 # Policy: Ubiquitous Language
 
-`domain/glossary.md` ist die **einzige Quelle** der Fachsprache. Sie gilt in Gesprächen, Modell, Szenarien, API-Vertrag, UX-Spezifikation, Code, Tests, Fehlermeldungen und Oberflächentexten. Die Policy gilt in jedem Fabrik-Projekt und ist nicht abwählbar.
+`umsetzung/domain/glossary.md` ist die **einzige Quelle** der Fachsprache. Sie gilt in Gesprächen, Modell, Szenarien, API-Vertrag, UX-Spezifikation, Code, Tests, Fehlermeldungen und Oberflächentexten. Die Policy gilt in jedem Fabrik-Projekt und ist nicht abwählbar.
 
 ## Regeln
 

@@ -5,8 +5,8 @@ import { defineBddConfig } from 'playwright-bdd';
 const stories = ['${ctx}/${operation}'];
 
 const testDir = defineBddConfig({
-  featuresRoot: '../stories',
-  features: stories.map((story) => `../stories/${story}/acceptance-tests/*.feature`),
+  featuresRoot: '../../konzeption/stories',
+  features: stories.map((story) => `../../konzeption/stories/${story}/acceptance-tests/*.feature`),
   steps: 'schritte/**/*.ts',
 });
 
@@ -19,14 +19,14 @@ export default defineConfig({
   webServer: [
     {
       command: '${startBackend}',
-      cwd: '../${backendPath}',
+      cwd: '../../${backendPath}',
       port: ${backendPort},
       reuseExistingServer: false,
       timeout: 180_000,
     },
     {
       command: '${startFrontend}',
-      cwd: '../${frontendPath}',
+      cwd: '../../${frontendPath}',
       port: ${frontendPort},
       reuseExistingServer: false,
       timeout: 180_000,

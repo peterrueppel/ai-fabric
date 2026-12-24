@@ -6,8 +6,8 @@ argument-hint: "<Kontext> <Operation>"
 Phase **Implement**: $ARGUMENTS
 
 1. Lade `fabric-process:delivery-process`. Lies `fabric.yaml` und bestimme die Stack-Rollen und ihre Bindings.
-2. Prüfe die Voraussetzungen: Das Modell validiert, die Operation existiert in einem Driving Port, ihre Story mit Akzeptanztests liegt unter `stories/<kontext>/<operation>/`, `contracts/openapi/<kontext>.yaml` existiert, das Prüfskript aus `fabric-method:ubiquitous-language` meldet keine Fehler und der Slice berührt keinen offenen Begriff. Fehlt etwas, auf `/design-context` verweisen und stoppen.
-   Hat der Stack eine Rolle `frontend` und die Operation einen menschlichen Akteur (nicht `actor: system`), müssen außerdem `ux/<kontext>/ux.md` und `ux/<kontext>/<operation>.md` den Status `freigegeben` haben und zum aktuellen Modell passen. Sonst auf `/design-ux` verweisen und stoppen. Nur wenn ich es ausdrücklich verlange, vorab allein das Backend umsetzen. Der Slice ist dann noch nicht fertig.
+2. Prüfe die Voraussetzungen: Das Modell validiert, die Operation existiert in einem Driving Port, ihre Story mit Akzeptanztests liegt unter `konzeption/stories/<kontext>/<operation>/`, `umsetzung/contracts/openapi/<kontext>.yaml` existiert, das Prüfskript aus `fabric-method:ubiquitous-language` meldet keine Fehler und der Slice berührt keinen offenen Begriff. Fehlt etwas, auf `/design-context` verweisen und stoppen.
+   Hat der Stack eine Rolle `frontend` und die Operation einen menschlichen Akteur (nicht `actor: system`), müssen außerdem `konzeption/ux/<kontext>/ux.md` und `konzeption/ux/<kontext>/<operation>.md` den Status `freigegeben` haben und zum aktuellen Modell passen. Sonst auf `/design-ux` verweisen und stoppen. Nur wenn ich es ausdrücklich verlange, vorab allein das Backend umsetzen. Der Slice ist dann noch nicht fertig.
 3. Zeige einen kurzen Plan: welche Modellelemente der Slice berührt, welche Rollen in welcher Reihenfolge.
 4. Starte für jede Rolle den Agent **implementer** mit Kontext, Operation und Rolle:
    - zuerst `backend`, weil es den API-Vertrag implementiert,

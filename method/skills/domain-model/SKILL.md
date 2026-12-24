@@ -1,6 +1,6 @@
 ---
 name: domain-model
-description: Format, Schema und Validierung des technikneutralen Domänenmodells (domain/contexts/<kontext>/model.yaml) sowie der Vertrag, den jedes Technik-Binding erfüllen muss. Nutzen, wenn ein model.yaml gelesen, geschrieben, geprüft oder in Code übersetzt wird.
+description: Format, Schema und Validierung des technikneutralen Domänenmodells (umsetzung/domain/contexts/<kontext>/model.yaml) sowie der Vertrag, den jedes Technik-Binding erfüllen muss. Nutzen, wenn ein model.yaml gelesen, geschrieben, geprüft oder in Code übersetzt wird.
 ---
 
 # Das neutrale Domänenmodell
@@ -10,7 +10,7 @@ Das Domänenmodell ist der **Vertrag zwischen Methodik und Technik**. Methodik-S
 ## Ablage im Projekt
 
 ```
-domain/
+umsetzung/domain/
 ├── glossary.md                    # Ubiquitous Language (alle Kontexte)
 ├── context-map.md                 # Beziehungen zwischen Kontexten
 └── contexts/<kontext-kleingeschrieben>/
@@ -44,7 +44,7 @@ Das maßgebliche Schema liegt in diesem Skill unter `schema/domain-model.schema.
 Nach jeder Änderung an einem model.yaml:
 
 ```bash
-python3 <dieses-skill-verzeichnis>/scripts/validate_model.py domain/contexts
+python3 <dieses-skill-verzeichnis>/scripts/validate_model.py umsetzung/domain/contexts
 ```
 
 Das Skript prüft das Schema **und** die Querbezüge: unbekannte Typen, Events, die ein Command emittiert, aber nicht definiert sind, ungeprüfte Invarianten, Operationen ohne Driving Port, Gateways ohne `externalSystems`, Aggregate ohne Repository, konsumierte Events, die der Upstream-Kontext nicht veröffentlicht. Fehler sind zu beheben, Warnungen bewusst zu entscheiden und in `notes.md` zu begründen.

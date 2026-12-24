@@ -1,6 +1,6 @@
 {
   "name": "tech-angular",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": { "name": "peter" },
   "description": "Technik-Binding der KI-Fabrik: setzt Driving-Ports und Read Models als Angular-Frontend um (Ports & Adapters, eslint-plugin-boundaries)."
 }

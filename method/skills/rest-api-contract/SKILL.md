@@ -1,13 +1,13 @@
 ---
 name: rest-api-contract
-description: Leitet aus model.yaml deterministisch einen OpenAPI-Vertrag (contracts/openapi/<kontext>.yaml) ab, den Backend und Frontend unabhängig von ihrer Technik einhalten. Nutzen, wenn der API-Vertrag erstellt, aktualisiert oder gegen das Modell geprüft wird.
+description: Leitet aus model.yaml deterministisch einen OpenAPI-Vertrag (umsetzung/contracts/openapi/<kontext>.yaml) ab, den Backend und Frontend unabhängig von ihrer Technik einhalten. Nutzen, wenn der API-Vertrag erstellt, aktualisiert oder gegen das Modell geprüft wird.
 ---
 
 # REST-API-Vertrag aus dem Modell
 
 Der API-Vertrag ist der Driving Adapter „HTTP“ in Form einer Spezifikation. Er wird **vor** der Implementierung aus dem Modell erzeugt (API-first). Das Backend-Binding implementiert ihn, das Frontend-Binding konsumiert ihn. So bleiben beide Seiten unabhängig austauschbar.
 
-Ablage: `contracts/openapi/<kontext-kleingeschrieben>.yaml`, OpenAPI 3.1.
+Ablage: `umsetzung/contracts/openapi/<kontext-kleingeschrieben>.yaml`, OpenAPI 3.1.
 
 ## Abbildungsregeln
 

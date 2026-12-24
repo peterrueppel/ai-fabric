@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validiert Fabric-Domänenmodelle (domain/contexts/<ctx>/model.yaml).
+"""Validiert Fabric-Domänenmodelle (umsetzung/domain/contexts/<ctx>/model.yaml).
 
 Prüft zuerst gegen das JSON-Schema, dann die Querbezüge (Typen, Events,
 Invarianten, Ports, Integration), die ein Schema nicht ausdrücken kann.

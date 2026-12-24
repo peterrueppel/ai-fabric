@@ -1,6 +1,6 @@
 ---
 name: architecture-docs
-description: "Architekturdokumentation unter docs/architektur/: Kontextdiagramm, Bausteinsicht Ebene 0 und je Bounded Context eine Bausteinsicht der Kernklassen mit allen Ports, erzeugt aus dem Domänenmodell. Nutzen, wenn die Dokumentation erzeugt, geprüft oder geändert werden soll oder nach Kontextdiagramm oder Bausteinsicht gefragt wird."
+description: "Architekturdokumentation unter konzeption/docs/architektur/: Kontextdiagramm, Bausteinsicht Ebene 0 und je Bounded Context eine Bausteinsicht der Kernklassen mit allen Ports, erzeugt aus dem Domänenmodell. Nutzen, wenn die Dokumentation erzeugt, geprüft oder geändert werden soll oder nach Kontextdiagramm oder Bausteinsicht gefragt wird."
 ---
 
 # Architekturdokumentation
@@ -10,7 +10,7 @@ Jedes Fabrik-Projekt hat eine Architekturdokumentation. Sie wird vollständig au
 ## Ablage im Projekt
 
 ```
-docs/architektur/
+konzeption/docs/architektur/
 ├── README.md                    # Einstieg mit Verweisen
 ├── kontextdiagramm.md           # System, Akteure, externe Systeme
 ├── bausteinsicht-ebene-0.md     # Bounded Contexts und ihre Beziehungen

@@ -33,7 +33,7 @@ Ablage: `protokolle/<JJJJ-MM-TT>.md`, eine Datei je Tag, neueste Einträge **unt
 | E2 | Claude | Leihfrist wird nur angezeigt | eingeben lassen | Frist ergibt sich aus dem Modell |
 | E3 | Claude (Annahme) | Höchstens 50 Treffer je Seite | alle anzeigen | im Modell nicht festgelegt |
 
-**Ergebnis:** `ux/verleih/medium-ausleihen.md` freigegeben, Sprachprüfung ohne Fehler
+**Ergebnis:** `konzeption/ux/verleih/medium-ausleihen.md` freigegeben, Sprachprüfung ohne Fehler
 **Offen:** E3 bestätigen
 ```
 

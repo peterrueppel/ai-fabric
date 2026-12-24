@@ -13,7 +13,7 @@ Für jeden primitiven Typ (`string`, `text`, `integer`, `decimal`, `boolean`, `d
 ## 2. Struktur-Mapping
 Tabelle: Modellelement → Ort im Code (Verzeichnis/Paket) → Konstrukt.
 - backend: Aggregate, Entity, Value Object, Identity, Enum, Invariante, Command, Event, fachlicher Fehler, Domain Service, Read Model, Query, Driving Port, Driven Port (repository/gateway/publisher), Driving Adapter (API, Event-Konsument), Driven Adapter.
-- frontend: Read Model, Command-Parameter, Driving Port (als Port im Frontend), HTTP-Adapter, Seiten und Komponenten. Welche Seiten es gibt und welche Operationen sie vereinen, bestimmt die UX-Spezifikation (`ux/<kontext>/ux.md`, Skill `ux-design`), nicht das Binding.
+- frontend: Read Model, Command-Parameter, Driving Port (als Port im Frontend), HTTP-Adapter, Seiten und Komponenten. Welche Seiten es gibt und welche Operationen sie vereinen, bestimmt die UX-Spezifikation (`konzeption/ux/<kontext>/ux.md`, Skill `ux-design`), nicht das Binding.
 
 ## 3. Abhängigkeitsregel und ihre Durchsetzung
 Wie die Regeln aus dem Skill `ports-adapters` in diesem Stack **automatisch geprüft** werden (Architekturtest oder Lint-Regel), mit einer Vorlage, die das Binding mitliefert. Ein Binding ohne automatische Prüfung erfüllt den Vertrag nicht.
@@ -23,14 +23,14 @@ Wie die Regeln aus dem Skill `ports-adapters` in diesem Stack **automatisch gepr
 - frontend: entfällt, stattdessen: Schnitt der Oberfläche nach Kontexten. Innerhalb eines Kontexts gilt der Seitenschnitt der UX-Spezifikation.
 
 ## 5. API-Vertrag
-Den Vertrag aus dem Skill `rest-api-contract` (`contracts/openapi/<kontext>.yaml`):
+Den Vertrag aus dem Skill `rest-api-contract` (`umsetzung/contracts/openapi/<kontext>.yaml`):
 - backend: **implementiert** ihn exakt, fachliche Fehler werden zu Problem Details.
 - frontend: **konsumiert** ihn, DTO-Typen werden aus ihm abgeleitet.
 
 ## 6. Tests
 Welche Testarten auf welcher Ebene (Domäne ohne Framework, Anwendungsfall mit Fake-Ports, Adapter-Integrationstests, API-Vertragstest), Testnamen in der Fachsprache. Jede Invariante (`INV-n`) und jeder `failsWith`-Fehler bekommt mindestens einen Test, dessen Name oder Kommentar die ID nennt. Im frontend sind auch die Zustände und Fehler der UX-Spezifikation Testfälle.
 
-**Akzeptanztests** (`stories/<kontext>/<operation>/acceptance-tests/*.feature`, Skill `user-stories`):
+**Akzeptanztests** (`konzeption/stories/<kontext>/<operation>/acceptance-tests/*.feature`, Skill `user-stories`):
 - backend: führt die Feature-Dateien **unverändert und an ihrem Ablageort** an den Driving Ports aus, als Teil des Befehls **test**. Es laufen die Stories der umgesetzten Operationen. Undefinierte Schritte, fehlgeschlagene Szenarien und eine Auswahl ohne Szenarien lassen den Lauf scheitern. Das Binding nennt Werkzeug, Vorlage, Ablage der Schrittdefinitionen und wie eine Story in den Lauf aufgenommen wird.
 - frontend: gibt an, ob und wie es die Feature-Dateien ausführt.
 - systemtest: führt dieselben Feature-Dateien unverändert gegen das Gesamtsystem aus.

@@ -1,6 +1,6 @@
 ---
 name: ux-design
-description: "UX-Design vor der Implementierung: Seitenstruktur je Kontext und Bedienung je Operation im Dialog mit dem Menschen abstimmen, als klickbare Entwürfe zeigen und als freigegebene Spezifikation unter ux/ festhalten. Nutzen, wenn eine Oberfläche entworfen, eine UX-Spezifikation geschrieben, geändert, umgesetzt oder geprüft wird."
+description: "UX-Design vor der Implementierung: Seitenstruktur je Kontext und Bedienung je Operation im Dialog mit dem Menschen abstimmen, als klickbare Entwürfe zeigen und als freigegebene Spezifikation unter konzeption/ux/ festhalten. Nutzen, wenn eine Oberfläche entworfen, eine UX-Spezifikation geschrieben, geändert, umgesetzt oder geprüft wird."
 ---
 
 # UX-Design
@@ -19,7 +19,7 @@ Die UX-Spezifikation legt fest, **wie Menschen eine Operation bedienen**. Was fa
 ## Ablage im Projekt
 
 ```
-ux/<kontext-kleingeschrieben>/
+konzeption/ux/<kontext-kleingeschrieben>/
 ├── ux.md                          # Seiten, Navigation, Muster und Entscheidungen des Kontexts
 ├── <operation>.md                 # Spezifikation je Operation (kebab-case, z. B. medium-ausleihen.md)
 ├── <operation>.html               # freigegebener klickbarer Entwurf

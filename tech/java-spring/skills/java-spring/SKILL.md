@@ -59,7 +59,7 @@ Erfüllt den Vertrag `tech-binding-contract.md` aus dem Skill `fabric-method:dom
 | Anwendungsfall | `{Port}Service implements {Port}`, `@Service`, `@Transactional` an Commands; Ablauf nach Skill `ports-adapters` |
 | Driven Port repository | Interface `{Agg}Repository` mit `Optional<{Agg}> finde({Agg}Id id)`, `void speichere({Agg} a)` plus zusätzliche Operationen |
 | Driven Port gateway / publisher | Interface in `application/port/out`; publisher: `void veroeffentliche(List<Object> domainEvents)` |
-| Driving Adapter web | `{Port}Controller`, Pfade **exakt** nach `contracts/openapi/{ctx}.yaml` |
+| Driving Adapter web | `{Port}Controller`, Pfade **exakt** nach `umsetzung/contracts/openapi/{ctx}.yaml` |
 | Driving Adapter event | `{Event}Listener` in `adapter/in/event`, übersetzt das api-Event (ACL laut `translation`) in ein Command |
 | Driven Adapter persistence | `{Agg}JpaEntity`, `{Agg}JpaRepository extends JpaRepository`, `{Agg}PersistenceAdapter implements {Agg}Repository`, handgeschriebener Mapper |
 
@@ -85,7 +85,7 @@ Standard `architecture.style: modular-monolith`:
 
 ## 5. API-Vertrag
 
-- Controller implementieren `contracts/openapi/{ctx}.yaml` exakt (Pfade, Methoden, Statuscodes). Kein Code-Generator; DTO-records heißen wie die Schemas.
+- Controller implementieren `umsetzung/contracts/openapi/{ctx}.yaml` exakt (Pfade, Methoden, Statuscodes). Kein Code-Generator; DTO-records heißen wie die Schemas.
 - `ProblemDetailsAdvice` (`@RestControllerAdvice`) bildet ab: `DomainException` → 409 mit `type = urn:problem:{ctx}:{code}`; `ValidationException` und Bean-Validation-Fehler → 400 `urn:problem:validation`; `AggregatNichtGefunden` → 404. Nutzt `org.springframework.http.ProblemDetail`.
 - Optional: `springdoc-openapi` nur zur Kontrolle, der Vertrag bleibt die Quelle.
 
@@ -106,7 +106,7 @@ Testmethoden in der Fachsprache: `{regelInFachsprache}()`, z. B. `doppelteZuordn
 
 Vorlage `templates/AcceptanceTest.java` nach `src/test/java/{bp}/AcceptanceTest.java` kopieren und die Platzhalter ersetzen.
 
-- **Auswahl:** `@SelectDirectories` nennt je umgesetzter Operation das Story-Verzeichnis (`../stories/{ctx}/<operation>`, relativ zu `stack.backend.path`, bei tieferem Pfad anpassen). Jeder Slice ergänzt seines. Stories ohne umgesetzte Operation stehen nicht drin. Feature-Dateien werden weder kopiert noch geändert.
+- **Auswahl:** `@SelectDirectories` nennt je umgesetzter Operation das Story-Verzeichnis (`../../konzeption/stories/{ctx}/<operation>`, relativ zu `stack.backend.path`, bei tieferem Pfad anpassen). Jeder Slice ergänzt seines. Stories ohne umgesetzte Operation stehen nicht drin. Feature-Dateien werden weder kopiert noch geändert.
 - **Schrittdefinitionen:** `src/test/java/{bp}/acceptance/{ctx}/{Aggregat oder Thema}Schritte.java`, Annotationen aus `io.cucumber.java.de` (`@Angenommen`, `@Wenn`, `@Dann`). Sie rufen nur Driving Ports auf und enthalten keine Fachlogik.
 - **Zustand:** je Kontext eine Klasse `{Ctx}Welt` mit den Anwendungsfällen über In-Memory-Fakes der Driven Ports (dieselben wie in den Anwendungsfall-Tests) und dem letzten fachlichen Fehler. PicoContainer erzeugt sie je Szenario neu und reicht sie per Konstruktor an die Schrittklassen.
 - **Ausgangslage** (`Angenommen`) über Driving Ports oder die Fakes herstellen. Zeit kommt aus einer festen `Clock`.

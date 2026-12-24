@@ -5,7 +5,7 @@ description: "Strategisches Domain-Driven Design: Fachdomäne erkunden, Ubiquito
 
 # Strategisches DDD
 
-Ziel: Die Fachdomäne so zerlegen, dass jeder Bounded Context ein in sich stimmiges Modell mit eigener Sprache hat. Ergebnisse sind `domain/glossary.md`, `domain/context-map.md` und je Kontext ein Gerüst unter `domain/contexts/<kontext>/model.yaml`.
+Ziel: Die Fachdomäne so zerlegen, dass jeder Bounded Context ein in sich stimmiges Modell mit eigener Sprache hat. Ergebnisse sind `umsetzung/domain/glossary.md`, `umsetzung/domain/context-map.md` und je Kontext ein Gerüst unter `umsetzung/domain/contexts/<kontext>/model.yaml`.
 
 ## Vorgehen
 
