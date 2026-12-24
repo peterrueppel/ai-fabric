@@ -11,6 +11,10 @@
           {
             "type": "command",
             "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/ubiquitous-language/scripts/check_language.py\" --hook"
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/architecture-docs/scripts/generate_docs.py\" --hook"
           }
         ]
       }

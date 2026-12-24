@@ -195,6 +195,10 @@ def check_semantics(path: Path, m: dict, rep: Report) -> None:
                 rep.error(ploc, f"aggregate '{p['aggregate']}' existiert nicht")
             else:
                 repos.add(p["aggregate"])
+        if p["kind"] == "gateway" and "externalSystems" not in p:
+            rep.warn(ploc, "Gateway ohne 'externalSystems': Das Kontextdiagramm zeigt den Portnamen statt des Fremdsystems")
+        if p["kind"] != "gateway" and "externalSystems" in p:
+            rep.error(ploc, "'externalSystems' ist nur bei kind=gateway erlaubt")
         for op in p.get("operations", []):
             check_attrs(op.get("params", []), f"{ploc}/{op['name']}")
             if "returns" in op:

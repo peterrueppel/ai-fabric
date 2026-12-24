@@ -16,7 +16,7 @@
     {
       "name": "fabric-method",
       "source": "./method",
-      "description": "Methodik: DDD strategisch/taktisch, Ports & Adapters, UX-Design, User Stories, neutrales Domänenmodell inkl. Schema und Validator"
+      "description": "Methodik: DDD strategisch/taktisch, Ports & Adapters, UX-Design, User Stories, Architekturdokumentation, neutrales Domänenmodell inkl. Schema und Validator"
     },
     {
       "name": "tech-java-spring",

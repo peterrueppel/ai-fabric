@@ -22,7 +22,7 @@ Eine Sammlung von Claude-Code-Plugins, die **Prozess**, **Methodik** und **Techn
 | Plugin | Inhalt | Kennt |
 |---|---|---|
 | `fabric-process` | Skills `delivery-process`, `decision-log` (Projektprotokoll); Agents `domain-modeler`, `implementer`, `reviewer`; Commands `/discover`, `/design-context`, `/design-ux`, `/implement-slice`, `/verify`; Hook sichert das Protokoll ab | Methodik-Artefakte, `fabric.yaml` |
-| `fabric-method` | Skills `ddd-strategic`, `ddd-tactical`, `ubiquitous-language` (Policy, Prüfskript), `ports-adapters`, `domain-model` (Schema, Validator, Binding-Vertrag), `rest-api-contract`, `ux-design` (Seiten, Bedienung, Entwürfe), `user-stories` (Stories mit Gherkin-Akzeptanztests); Hooks validieren jedes geschriebene `model.yaml` und prüfen jede geschriebene Datei auf verbotene Begriffe | nichts |
+| `fabric-method` | Skills `ddd-strategic`, `ddd-tactical`, `ubiquitous-language` (Policy, Prüfskript), `ports-adapters`, `domain-model` (Schema, Validator, Binding-Vertrag), `rest-api-contract`, `ux-design` (Seiten, Bedienung, Entwürfe), `user-stories` (Stories mit Gherkin-Akzeptanztests), `architecture-docs` (erzeugte Architekturdokumentation); Hooks validieren jedes geschriebene `model.yaml`, erzeugen daraus die Dokumentation neu und prüfen jede geschriebene Datei auf verbotene Begriffe | nichts |
 | `tech-<binding>` (Rollen backend, frontend, systemtest) | ein Skill `<binding>`, der alle 8 Abschnitte des Binding-Vertrags beantwortet, plus Vorlagen für Architekturprüfung und Akzeptanztests | Methodik |
 
 ## Ein Projekt an die Fabrik anschließen
@@ -51,6 +51,8 @@ Dann `/discover` starten. Alles unter `domain/` entsteht im Dialog. `/design-con
 
 **Reihenfolge:** `/discover` → `/design-context` → je Operation `/design-ux` und `/implement-slice` → `/verify`. In `/design-ux` stimmst du die Bedienung anhand klickbarer Entwürfe ab. Ohne deine Freigabe baut die Fabrik keine Oberfläche. Das Ergebnis liegt unter `ux/<kontext>/`.
 
+**Architekturdokumentation:** Unter `docs/architektur/` liegen Kontextdiagramm, Bausteinsicht Ebene 0 und je Bounded Context eine Bausteinsicht mit Kernklassen und allen Ports. Sie wird aus dem Modell erzeugt und bei jeder Modelländerung aktualisiert. Nicht von Hand ändern. Für ein bestehendes Projekt einmal das Skript unter „Prüfen“ ohne `--check` ausführen.
+
 **Protokoll:** Jeder Schritt und jede Entscheidung, deine wie die von Claude, steht mit Alternativen und Grund in `protokolle/<Datum>.md` im Projekt. Das gilt automatisch, sobald `fabric-process` aktiv ist und eine `fabric.yaml` existiert. Dieses Repo führt selbst ein Protokoll, der Hook ist dafür in `.claude/settings.json` eingebunden.
 
 **Systemtests:** In `fabric.yaml` die Rolle `systemtest` mit `binding: playwright` eintragen und `tech-playwright@ai-fabric` aktivieren. Dann laufen die Akzeptanztests je Slice auch im Browser gegen das Gesamtsystem.
@@ -71,5 +73,6 @@ Dann `/discover` starten. Alles unter `domain/` entsteht im Dialog. `/design-con
 scripts/check-layering.sh                                                    # Schichtregeln der Fabrik
 python3 method/skills/domain-model/scripts/validate_model.py <projekt>/domain/contexts
 python3 method/skills/ubiquitous-language/scripts/check_language.py <projekt>  # Fachsprache gegen das Glossar
+python3 method/skills/architecture-docs/scripts/generate_docs.py --check <projekt>  # Architekturdokumentation aktuell?
 claude plugin validate .                                                     # Plugin- und Marketplace-Manifeste
 ```

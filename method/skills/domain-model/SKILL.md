@@ -32,7 +32,7 @@ Das maßgebliche Schema liegt in diesem Skill unter `schema/domain-model.schema.
 | `domainServices` | Fachlogik über mehrere Aggregate | nur wenn sie zu keinem Aggregat passt |
 | `readModels` / `queries` | lesende Sichten | Queries liefern Read Models, nie Aggregate |
 | `ports.driving` | Anwendungsfälle nach außen | gruppieren Commands und Queries je Akteur |
-| `ports.driven` | was die Anwendung braucht | `repository` (je Aggregat), `gateway`, `publisher` |
+| `ports.driven` | was die Anwendung braucht | `repository` (je Aggregat), `gateway` (mit `externalSystems`: Namen der Fremdsysteme), `publisher` |
 | `integration` | Published Language zwischen Kontexten | `publishes` (eigene Events), `consumes` (fremdes Event → eigenes Command) |
 
 **Typen:** `string`, `text`, `integer`, `decimal`, `boolean`, `date`, `time`, `datetime` (Zeitpunkt, UTC), `duration`, `uuid`, ein im Kontext definierter Name (Enum, Value Object, Identity, Read Model) oder `list<...>` davon.
@@ -47,7 +47,7 @@ Nach jeder Änderung an einem model.yaml:
 python3 <dieses-skill-verzeichnis>/scripts/validate_model.py domain/contexts
 ```
 
-Das Skript prüft das Schema **und** die Querbezüge: unbekannte Typen, Events, die ein Command emittiert, aber nicht definiert sind, ungeprüfte Invarianten, Operationen ohne Driving Port, Aggregate ohne Repository, konsumierte Events, die der Upstream-Kontext nicht veröffentlicht. Fehler sind zu beheben, Warnungen bewusst zu entscheiden und in `notes.md` zu begründen.
+Das Skript prüft das Schema **und** die Querbezüge: unbekannte Typen, Events, die ein Command emittiert, aber nicht definiert sind, ungeprüfte Invarianten, Operationen ohne Driving Port, Gateways ohne `externalSystems`, Aggregate ohne Repository, konsumierte Events, die der Upstream-Kontext nicht veröffentlicht. Fehler sind zu beheben, Warnungen bewusst zu entscheiden und in `notes.md` zu begründen.
 
 Das Plugin registriert diesen Check zusätzlich als Hook: Wer `model.yaml` schreibt, bekommt Fehler sofort zurückgemeldet.
 

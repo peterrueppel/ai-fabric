@@ -41,7 +41,7 @@ description: "Ports & Adapters (hexagonale Architektur): Schichten, Abhängigkei
 
 **Driven Ports** (`ports.driven`):
 - `repository`: eines pro Aggregat, Name `<Aggregat>Repository`
-- `gateway`: externes System in der Sprache *unseres* Modells (`MahngebuehrenGateway`, nicht `StripeClient`)
+- `gateway`: externes System in der Sprache *unseres* Modells (`MahngebuehrenGateway`, nicht `StripeClient`). Wie das Fremdsystem wirklich heißt, steht unter `externalSystems` und erscheint im Kontextdiagramm
 - `publisher`: Veröffentlichung von Domain Events
 
 ## Anwendungsfall-Ablauf (Standard für Commands)

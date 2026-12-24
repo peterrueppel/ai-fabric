@@ -193,6 +193,7 @@
         "name": { "$ref": "#/$defs/PascalName" },
         "kind": { "enum": ["repository", "gateway", "publisher"] },
         "aggregate": { "$ref": "#/$defs/PascalName", "description": "Pflicht bei kind=repository" },
+        "externalSystems": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "description": "Nur bei kind=gateway: Namen der angebundenen Fremdsysteme, nur zur Dokumentation" },
         "description": { "type": "string" },
         "operations": { "type": "array", "items": { "$ref": "#/$defs/PortOperation" }, "description": "Zusätzliche Operationen über die Standardoperationen hinaus" }
       }

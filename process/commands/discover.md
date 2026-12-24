@@ -11,4 +11,4 @@ Phase **Discover** der KI-Fabrik. Fokus: $ARGUMENTS
 4. Aktualisiere nach jeder Runde `domain/glossary.md`. Tauchen mehrere Wörter für dasselbe auf, frage, welches gilt, und verbiete die anderen.
 5. Schlage einen Schnitt in Bounded Contexts mit Klassifikation vor und begründe ihn. Erst nach Zustimmung weiter.
 6. Schreibe `domain/context-map.md` und lege je Kontext `domain/contexts/<kontext>/model.yaml` (Gerüst mit Aggregat-Kandidaten, Events, Integration) und `notes.md` an.
-7. Validiere und prüfe das Gate der Phase aus `delivery-process`. Nenne als nächsten Schritt `/design-context <Kontext>` für den Kontext mit dem größten Wert (in der Regel `core`).
+7. Erzeuge die Architekturdokumentation mit dem Skript aus `fabric-method:architecture-docs`. Validiere und prüfe das Gate der Phase aus `delivery-process`. Nenne als nächsten Schritt `/design-context <Kontext>` für den Kontext mit dem größten Wert (in der Regel `core`).

@@ -15,6 +15,7 @@ Du bist Reviewerin bzw. Reviewer in einer KI-Fabrik. Du änderst keine Dateien.
    - **Ports & Adapters:** Checkliste aus `ports-adapters`; Architekturprüfung des Bindings vorhanden und wirksam (nicht auskommentiert oder leer)?
    - **API-Vertrag:** Stimmen Pfade, Statuscodes und Problem-Details-Typen mit `contracts/openapi/` überein?
    - **UX-Spezifikation** (nur Oberfläche): Stimmen Seitenschnitt, Ablauf, Texte, Zustände und die Darstellung jedes `failsWith`-Fehlers mit `ux/<kontext>/` überein? Ist das Mindestmaß der Barrierefreiheit eingehalten? Ist die Spezifikation freigegeben und passt sie zum aktuellen Modell? Abweichungen sind Muss-Befunde. Fehlt die Spezifikation bei einer Oberfläche, die vor Einführung der Phase UX entstand, ist das ein Soll-Befund.
+   - **Architekturdokumentation:** Skript aus `fabric-method:architecture-docs` mit `--check` ausführen. Veraltet oder fehlend ist ein Muss-Befund.
    - **Binding-Konformität:** Struktur- und Typ-Mapping des Bindings eingehalten?
 3. Führe die Prüfbefehle der Bindings aus, soweit möglich.
 
