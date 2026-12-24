@@ -15,7 +15,7 @@ domain/
 ├── context-map.md                 # Beziehungen zwischen Kontexten
 └── contexts/<kontext-kleingeschrieben>/
     ├── model.yaml                 # taktisches Modell, MUSS gegen das Schema validieren
-    └── notes.md                   # optional: offene Fragen, Entscheidungen, Szenarien
+    └── notes.md                   # optional: offene Fragen, Entscheidungen
 ```
 
 ## Aufbau von model.yaml

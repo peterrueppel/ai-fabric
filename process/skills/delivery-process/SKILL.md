@@ -30,6 +30,10 @@ stack:
     binding: <binding>
     path: frontend
     options: { ... }
+  systemtest:                   # optional: Akzeptanztests gegen das Gesamtsystem
+    binding: <binding>
+    path: e2e
+    options: { ... }
 ```
 
 **Binding auflösen:** Für `stack.<rolle>.binding: X` den Skill `X` aus dem Plugin `tech-X` laden. Ist das Plugin nicht installiert, abbrechen und darauf hinweisen. Nichts aus dem Gedächtnis improvisieren.
@@ -41,6 +45,7 @@ fabric.yaml
 CLAUDE.md
 domain/                      # Fachlichkeit, technikfrei (Skill domain-model)
 contracts/openapi/           # API-Verträge, aus dem Modell abgeleitet (Skill rest-api-contract)
+stories/<kontext>/<operation>/  # User Story und Akzeptanztests (Skill user-stories)
 ux/<kontext>/                # abgestimmte Bedienung: Seiten, Spezifikationen, Entwürfe (Skill ux-design)
 <stack.backend.path>/        # Code des Backend-Bindings
 <stack.frontend.path>/       # Code des Frontend-Bindings
@@ -53,9 +58,9 @@ protokolle/                  # Schritte und Entscheidungen je Tag (Skill decisio
 | Phase | Command | Ergebnis | Gate (alles muss erfüllt sein) |
 |---|---|---|---|
 | 1. Discover | `/discover` | Glossar, Context Map, Modellgerüst je Kontext | Fertig-Kriterien aus `ddd-strategic`; Validator und Sprachprüfung ohne Fehler |
-| 2. Design | `/design-context <Kontext>` | vollständiges `model.yaml`, Szenarien in `notes.md`, `contracts/openapi/<kontext>.yaml` | Validator und Sprachprüfung ohne Fehler, Warnungen begründet; keine offenen Begriffe; jeder Command hat Szenarien; API-Vertrag deckt alle exponierten Operationen ab |
+| 2. Design | `/design-context <Kontext>` | vollständiges `model.yaml`, je Operation User Story mit Akzeptanztests unter `stories/`, `contracts/openapi/<kontext>.yaml` | Validator und Sprachprüfung ohne Fehler, Warnungen begründet; keine offenen Begriffe; Fertig-Kriterien aus `user-stories`; API-Vertrag deckt alle exponierten Operationen ab |
 | 3. UX | `/design-ux <Kontext> <Operation>` | `ux/<kontext>/ux.md`, Spezifikation und Entwurf der Operation | Fertig-Kriterien aus `ux-design`; Sprachprüfung ohne Fehler; `ux.md` und Spezifikation vom Menschen freigegeben |
-| 4. Implement | `/implement-slice <Kontext> <Operation>` | vertikaler Slice durch alle Rollen des Stacks | Tests grün; Architekturprüfung grün; Sprachprüfung ohne Fehler; Oberfläche entspricht der UX-Spezifikation; jede geprüfte Invariante hat einen Test |
+| 4. Implement | `/implement-slice <Kontext> <Operation>` | vertikaler Slice durch alle Rollen des Stacks | Tests grün; Architekturprüfung grün; Sprachprüfung ohne Fehler; die Akzeptanztests der Story werden ausgeführt und sind grün, mit Rolle `systemtest` auch gegen das Gesamtsystem; Oberfläche entspricht der UX-Spezifikation; jede geprüfte Invariante hat einen Test |
 | 5. Verify | `/verify` | Prüfbericht | Validator, Sprachprüfung, Build, Tests und Architekturprüfung aller Bindings grün; Review ohne offene Muss-Befunde |
 
 **Phase UX** läuft je Operation, unmittelbar vor deren Slice, und im Dialog mit dem Menschen statt in einem Agent. Sie entfällt für Operationen, die nur über Ports mit `actor: system` laufen, und für Projekte ohne Rolle `frontend`.
@@ -63,7 +68,7 @@ protokolle/                  # Schritte und Entscheidungen je Tag (Skill decisio
 Phasen dürfen iterieren: Zeigt UX oder Implementierung eine Modelllücke, **zuerst das Modell ändern** (Phase 2), dann den Code. Das Modell ist die Quelle der Wahrheit, UX-Spezifikation und Code folgen ihm. Zeigt die Implementierung eine **UX-Lücke** (fehlender Zustand, unklarer Ablauf), zuerst die Spezifikation in Phase 3 ändern und neu freigeben.
 
 ## Vertikaler Slice
-Ein Slice ist **eine** Operation eines Driving Ports (Command oder Query), durchgängig umgesetzt: Domäne → Anwendungsfall → Driven Adapter → API → Frontend, mit Tests auf jeder Ebene. Slices sind die Einheit für Planung, Review und Commit.
+Ein Slice ist **eine** Operation eines Driving Ports (Command oder Query), durchgängig umgesetzt: Domäne → Anwendungsfall → Driven Adapter → API → Frontend, mit Tests auf jeder Ebene und, falls der Stack eine Rolle `systemtest` hat, dem Systemtest der Story. Slices sind die Einheit für Planung, Review und Commit.
 
 ## Rollen (Agents dieses Plugins)
 - **domain-modeler**: arbeitet Modelle aus und prüft sie (Phase 2)
@@ -76,5 +81,6 @@ Ein Slice ist **eine** Operation eines Driving Ports (Command oder Query), durch
 3. Entscheidungen, die vom Standard abweichen, als ADR unter `docs/decisions/` festhalten.
 4. Die Policy `fabric-method:ubiquitous-language` gilt in jeder Phase und unabhängig von der Liste `method`. „Sprachprüfung“ meint ihr Prüfskript. Über neue, geänderte und verbotene Begriffe entscheidet der Mensch.
 5. `fabric-method:ux-design` gilt unabhängig von der Liste `method`, sobald der Stack eine Rolle `frontend` hat. Über die Freigabe entscheidet der Mensch, Agents setzen `status: freigegeben` nie.
-6. Jeden Schritt und jede Entscheidung von Mensch und Claude gemäß `fabric-process:decision-log` unter `protokolle/` festhalten. Das übernimmt die Hauptsession, auch für die Ergebnisse der Agents.
-7. Commits pro Slice mit Nachricht `<kontext>: <Operation>`.
+6. `fabric-method:user-stories` gilt unabhängig von der Liste `method`: Nach der Analyse hat jede Operation eine Story mit Akzeptanztests. Ändert sich das Modell, folgen Story und Tests.
+7. Jeden Schritt und jede Entscheidung von Mensch und Claude gemäß `fabric-process:decision-log` unter `protokolle/` festhalten. Das übernimmt die Hauptsession, auch für die Ergebnisse der Agents.
+8. Commits pro Slice mit Nachricht `<kontext>: <Operation>`.

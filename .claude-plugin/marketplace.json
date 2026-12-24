@@ -16,7 +16,7 @@
     {
       "name": "fabric-method",
       "source": "./method",
-      "description": "Methodik: DDD strategisch/taktisch, Ports & Adapters, UX-Design, neutrales Domänenmodell inkl. Schema und Validator"
+      "description": "Methodik: DDD strategisch/taktisch, Ports & Adapters, UX-Design, User Stories, neutrales Domänenmodell inkl. Schema und Validator"
     },
     {
       "name": "tech-java-spring",
@@ -27,6 +27,11 @@
       "name": "tech-angular",
       "source": "./tech/angular",
       "description": "Technik-Binding: Frontend in Angular mit TypeScript"
+    },
+    {
+      "name": "tech-playwright",
+      "source": "./tech/playwright",
+      "description": "Technik-Binding: Systemtests der Gherkin-Akzeptanztests im Browser mit Playwright"
     }
   ]
 }

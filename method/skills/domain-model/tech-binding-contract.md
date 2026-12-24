@@ -5,6 +5,7 @@ Ein Technik-Binding ist ein Plugin `tech-<binding>` mit einem Skill `<binding>`.
 Ein Binding hat eine Rolle:
 - **backend**: setzt Domäne, Anwendung und Adapter eines Kontexts um.
 - **frontend**: setzt eine Benutzungsoberfläche um, die die Driving Ports des Backends über den API-Vertrag nutzt.
+- **systemtest**: führt die Akzeptanztests gegen das laufende Gesamtsystem aus. Es beantwortet dieselben Abschnitte, bezogen auf den Testcode: Werte in Szenarien (1), Ablage von Schritten und Seiten (2), Trennung vom Anwendungscode (3), Schnitt nach Kontexten (4), Nutzung des Vertrags (5).
 
 ## 1. Typ-Mapping (Pflicht für alle Rollen)
 Für jeden primitiven Typ (`string`, `text`, `integer`, `decimal`, `boolean`, `date`, `time`, `datetime`, `duration`, `uuid`) und für `list<...>`, Enum, Value Object, Identity und Read Model angeben, worauf er abgebildet wird.
@@ -29,8 +30,17 @@ Den Vertrag aus dem Skill `rest-api-contract` (`contracts/openapi/<kontext>.yaml
 ## 6. Tests
 Welche Testarten auf welcher Ebene (Domäne ohne Framework, Anwendungsfall mit Fake-Ports, Adapter-Integrationstests, API-Vertragstest), Testnamen in der Fachsprache. Jede Invariante (`INV-n`) und jeder `failsWith`-Fehler bekommt mindestens einen Test, dessen Name oder Kommentar die ID nennt. Im frontend sind auch die Zustände und Fehler der UX-Spezifikation Testfälle.
 
+**Akzeptanztests** (`stories/<kontext>/<operation>/acceptance-tests/*.feature`, Skill `user-stories`):
+- backend: führt die Feature-Dateien **unverändert und an ihrem Ablageort** an den Driving Ports aus, als Teil des Befehls **test**. Es laufen die Stories der umgesetzten Operationen. Undefinierte Schritte, fehlgeschlagene Szenarien und eine Auswahl ohne Szenarien lassen den Lauf scheitern. Das Binding nennt Werkzeug, Vorlage, Ablage der Schrittdefinitionen und wie eine Story in den Lauf aufgenommen wird.
+- frontend: gibt an, ob und wie es die Feature-Dateien ausführt.
+- systemtest: führt dieselben Feature-Dateien unverändert gegen das Gesamtsystem aus.
+
 ## 7. Projektgerüst und Befehle
 Wie ein leeres Projekt angelegt wird und die Befehle für **build**, **test**, **architekturprüfung** und **start**. Der Prozess ruft diese Befehle in der Phase `verify` auf.
+
+Für Systemtests zusätzlich:
+- backend: Befehl **start für Systemtests** (wählbarer Port) und ein **Systemtest-Modus**, der den Bestand zurücksetzen und bei Bedarf die Uhr stellen lässt. Außerhalb dieses Modus gibt es diese Zugänge nicht.
+- frontend: Befehl **start für Systemtests** mit wählbarem Port und wählbarer Backend-Adresse.
 
 ## 8. Optionen
 Welche Schlüssel das Binding unter `stack.<rolle>.options` in `fabric.yaml` versteht (z. B. Versionen, Basispaket, Persistenz) und ihre Standardwerte.

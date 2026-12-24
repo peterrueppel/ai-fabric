@@ -22,8 +22,8 @@ Eine Sammlung von Claude-Code-Plugins, die **Prozess**, **Methodik** und **Techn
 | Plugin | Inhalt | Kennt |
 |---|---|---|
 | `fabric-process` | Skills `delivery-process`, `decision-log` (Projektprotokoll); Agents `domain-modeler`, `implementer`, `reviewer`; Commands `/discover`, `/design-context`, `/design-ux`, `/implement-slice`, `/verify`; Hook sichert das Protokoll ab | Methodik-Artefakte, `fabric.yaml` |
-| `fabric-method` | Skills `ddd-strategic`, `ddd-tactical`, `ubiquitous-language` (Policy, Prüfskript), `ports-adapters`, `domain-model` (Schema, Validator, Binding-Vertrag), `rest-api-contract`, `ux-design` (Seiten, Bedienung, Entwürfe); Hooks validieren jedes geschriebene `model.yaml` und prüfen jede geschriebene Datei auf verbotene Begriffe | nichts |
-| `tech-<binding>` | ein Skill `<binding>`, der alle 8 Abschnitte des Binding-Vertrags beantwortet, plus Vorlagen für die Architekturprüfung | Methodik |
+| `fabric-method` | Skills `ddd-strategic`, `ddd-tactical`, `ubiquitous-language` (Policy, Prüfskript), `ports-adapters`, `domain-model` (Schema, Validator, Binding-Vertrag), `rest-api-contract`, `ux-design` (Seiten, Bedienung, Entwürfe), `user-stories` (Stories mit Gherkin-Akzeptanztests); Hooks validieren jedes geschriebene `model.yaml` und prüfen jede geschriebene Datei auf verbotene Begriffe | nichts |
+| `tech-<binding>` (Rollen backend, frontend, systemtest) | ein Skill `<binding>`, der alle 8 Abschnitte des Binding-Vertrags beantwortet, plus Vorlagen für Architekturprüfung und Akzeptanztests | Methodik |
 
 ## Ein Projekt an die Fabrik anschließen
 
@@ -47,11 +47,13 @@ Im Projekt drei Dateien anlegen:
    Sobald die Fabrik in einem Git-Remote liegt, `"source": "directory"` durch `"source": "git"` mit `"url"` ersetzen.
 3. **`CLAUDE.md`**: kurzer Verweis auf `fabric.yaml` und den Prozess
 
-Dann `/discover` starten. Alles unter `domain/` entsteht im Dialog.
+Dann `/discover` starten. Alles unter `domain/` entsteht im Dialog. `/design-context` legt außerdem je Operation eine User Story mit Gherkin-Akzeptanztests unter `stories/<kontext>/<operation>/` an.
 
 **Reihenfolge:** `/discover` → `/design-context` → je Operation `/design-ux` und `/implement-slice` → `/verify`. In `/design-ux` stimmst du die Bedienung anhand klickbarer Entwürfe ab. Ohne deine Freigabe baut die Fabrik keine Oberfläche. Das Ergebnis liegt unter `ux/<kontext>/`.
 
 **Protokoll:** Jeder Schritt und jede Entscheidung, deine wie die von Claude, steht mit Alternativen und Grund in `protokolle/<Datum>.md` im Projekt. Das gilt automatisch, sobald `fabric-process` aktiv ist und eine `fabric.yaml` existiert. Dieses Repo führt selbst ein Protokoll, der Hook ist dafür in `.claude/settings.json` eingebunden.
+
+**Systemtests:** In `fabric.yaml` die Rolle `systemtest` mit `binding: playwright` eintragen und `tech-playwright@ai-fabric` aktivieren. Dann laufen die Akzeptanztests je Slice auch im Browser gegen das Gesamtsystem.
 
 **Anderer Stack:** in `fabric.yaml` das Binding tauschen und das Plugin aktivieren. **Andere Domäne:** neues Projekt mit denselben drei Dateien.
 

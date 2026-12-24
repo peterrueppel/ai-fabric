@@ -1,6 +1,6 @@
 {
   "name": "fabric-method",
-  "version": "0.3.1",
+  "version": "0.6.0",
   "author": { "name": "peter" },
-  "description": "Methodik der KI-Fabrik: DDD (strategisch, taktisch), Ports & Adapters, Policy für die Ubiquitous Language, UX-Design, neutrales Domänenmodell mit Schema, Validator und REST-Konventionen. Technikfrei."
+  "description": "Methodik der KI-Fabrik: DDD (strategisch, taktisch), Ports & Adapters, Policy für die Ubiquitous Language, UX-Design, User Stories mit Akzeptanztests, neutrales Domänenmodell mit Schema, Validator und REST-Konventionen. Technikfrei."
 }

@@ -41,7 +41,7 @@ Ziel: Für einen Bounded Context ein vollständiges, validierendes `model.yaml` 
 6. Read Models und Queries aus den Anzeige-Bedürfnissen der Akteure ableiten.
 7. Driving Ports je Akteur bilden, Driven Ports ergänzen (siehe Skill `ports-adapters`).
 8. Validieren (Skill `domain-model`), Warnungen entscheiden.
-9. Je Command mindestens ein Szenario in `notes.md` festhalten (Gegeben, Wenn, Dann), inklusive der Fehlerfälle. Diese Szenarien werden später zu Tests.
+9. Je Operation eine User Story mit Akzeptanztests anlegen (Skill `user-stories`), inklusive der Fehlerfälle. Diese Szenarien werden später zu Tests.
 
 ## Typische Fehler
 - Aggregat enthält ein anderes Aggregat statt dessen Identity

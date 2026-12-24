@@ -87,6 +87,8 @@ Ein Ordner und ein lazy geladener Routenbereich je Bounded Context (`/{ctx}/...`
 
 Testrunner: der Standard der eingesetzten Angular-CLI-Version.
 
+**Akzeptanztests:** Dieses Binding führt die Feature-Dateien unter `stories/` nicht selbst aus. Durch die Oberfläche laufen sie in der Rolle `systemtest`. Dafür müssen Bedienelemente über Rolle und Beschriftung auffindbar sein und Meldungen den Texten der UX-Spezifikation entsprechen.
+
 ## 7. Projektgerüst und Befehle
 
 Gerüst unter `stack.frontend.path`: `npx @angular/cli@{options.angular} new <name> --directory . --routing --style=scss --ssr=false --skip-git`, dann `ng add angular-eslint`, boundaries-Vorlage einbinden, `proxy.conf.json` und `shared/` anlegen, `openapi-typescript` als devDependency.
@@ -97,6 +99,9 @@ Gerüst unter `stack.frontend.path`: `npx @angular/cli@{options.angular} new <na
 | test | `npm test -- --watch=false` |
 | architekturprüfung | `npx eslint src/app` |
 | start | `npx ng serve --proxy-config proxy.conf.json` |
+| start für Systemtests | `npx ng serve --port {port} --proxy-config proxy.e2e.conf.json` |
+
+`proxy.e2e.conf.json` wie `proxy.conf.json`, das Ziel ist der Systemtest-Port des Backends.
 
 ## 8. Optionen (`stack.frontend.options`)
 

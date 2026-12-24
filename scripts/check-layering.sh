@@ -6,7 +6,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-TECH='\b(java|spring|angular|react|typescript|node(\.js)?|nestjs|express|jpa|hibernate|maven|gradle|npm|npx|archunit|eslint|kotlin|vue|svelte)\b'
+TECH='\b(java|spring|angular|react|typescript|node(\.js)?|nestjs|express|jpa|hibernate|maven|gradle|npm|npx|archunit|eslint|kotlin|vue|svelte|playwright|cucumber)\b'
 fail=0
 
 echo "1) Technikbegriffe in process/ und method/"

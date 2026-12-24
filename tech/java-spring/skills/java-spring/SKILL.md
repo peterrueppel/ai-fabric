@@ -94,17 +94,29 @@ Standard `architecture.style: modular-monolith`:
 | Ebene | Werkzeug | Inhalt |
 |---|---|---|
 | Domäne | JUnit 5 + AssertJ, **ohne Spring** | je Invariante und `failsWith` ein Test; `@DisplayName("INV-1: ...")` |
-| Anwendungsfall | JUnit 5 mit In-Memory-Fakes der Driven Ports (Klassen im Testverzeichnis, kein Mockito für Repositories) | Szenarien aus `notes.md` |
+| Anwendungsfall | JUnit 5 mit In-Memory-Fakes der Driven Ports (Klassen im Testverzeichnis, kein Mockito für Repositories) | Ablauf, gespeicherter Zustand, gemeldete Events |
+| Akzeptanz | Cucumber auf der JUnit Platform, **ohne Spring** | die Feature-Dateien der Stories, siehe unten |
 | Persistenz | `@DataJpaTest` | Speichern und Laden ergibt ein gleiches Aggregat |
 | Web | `@WebMvcTest` | Pfade, Statuscodes, Problem-Details-`type` laut Vertrag |
 | Architektur | `ArchitectureTest` | siehe 3. |
 
 Testmethoden in der Fachsprache: `{regelInFachsprache}()`, z. B. `doppelteZuordnungWirdAbgelehnt()`.
 
+### Akzeptanztests mit Cucumber
+
+Vorlage `templates/AcceptanceTest.java` nach `src/test/java/{bp}/AcceptanceTest.java` kopieren und die Platzhalter ersetzen.
+
+- **Auswahl:** `@SelectDirectories` nennt je umgesetzter Operation das Story-Verzeichnis (`../stories/{ctx}/<operation>`, relativ zu `stack.backend.path`, bei tieferem Pfad anpassen). Jeder Slice ergänzt seines. Stories ohne umgesetzte Operation stehen nicht drin. Feature-Dateien werden weder kopiert noch geändert.
+- **Schrittdefinitionen:** `src/test/java/{bp}/acceptance/{ctx}/{Aggregat oder Thema}Schritte.java`, Annotationen aus `io.cucumber.java.de` (`@Angenommen`, `@Wenn`, `@Dann`). Sie rufen nur Driving Ports auf und enthalten keine Fachlogik.
+- **Zustand:** je Kontext eine Klasse `{Ctx}Welt` mit den Anwendungsfällen über In-Memory-Fakes der Driven Ports (dieselben wie in den Anwendungsfall-Tests) und dem letzten fachlichen Fehler. PicoContainer erzeugt sie je Szenario neu und reicht sie per Konstruktor an die Schrittklassen.
+- **Ausgangslage** (`Angenommen`) über Driving Ports oder die Fakes herstellen. Zeit kommt aus einer festen `Clock`.
+- **Eindeutigkeit:** Die Schritte aller Kontexte liegen im selben Glue-Paket. Gleichlautende Schritte dürfen nur einmal definiert sein. Meinen sie in zwei Kontexten Verschiedenes, ist das eine Lücke in den Stories: melden.
+- **Fehler:** `Dann ... "X" abgelehnt` vergleicht `X` mit dem Namen der Fehlerklasse.
+
 ## 7. Projektgerüst und Befehle
 
 Gerüst unter `stack.backend.path`, ohne Internetgenerator:
-- `pom.xml` mit `spring-boot-starter-parent` (Version aus `options.springBoot`), Abhängigkeiten: `spring-boot-starter-web`, `spring-boot-starter-validation`, `spring-boot-starter-data-jpa`, Datenbanktreiber laut `options.database`, test: `spring-boot-starter-test`, `archunit-junit5`
+- `pom.xml` mit `spring-boot-starter-parent` (Version aus `options.springBoot`), Abhängigkeiten: `spring-boot-starter-web`, `spring-boot-starter-validation`, `spring-boot-starter-data-jpa`, Datenbanktreiber laut `options.database`, test: `spring-boot-starter-test`, `archunit-junit5`, `cucumber-java`, `cucumber-junit-platform-engine`, `cucumber-picocontainer` (Versionen über den Import von `io.cucumber:cucumber-bom` in `dependencyManagement`, Version aus `options.cucumber`), `junit-platform-suite`. Fehlen diese Abhängigkeiten in einem bestehenden Gerüst, ergänzen
 - Maven Wrapper: `mvn -N wrapper:wrapper`
 - `src/main/resources/application.yaml` mit Datenbank-Konfiguration
 - `shared/domain/AggregateRoot` (Event-Sammlung: `registriere`, `entnehmeEvents`), `DomainException` (mit `kontext()`, `code()`), `ValidationException`; `shared/application/AggregatNichtGefunden`; `shared/adapter/web/ProblemDetailsAdvice`; `ArchitectureTest`
@@ -112,9 +124,13 @@ Gerüst unter `stack.backend.path`, ohne Internetgenerator:
 | Befehl | Aufruf (im `path`) |
 |---|---|
 | build | `./mvnw -q verify -DskipTests` |
-| test | `./mvnw -q test` |
+| test | `./mvnw -q test` (enthält die Akzeptanztests) |
+| akzeptanztest | `./mvnw -q test -Dtest=AcceptanceTest` |
 | architekturprüfung | `./mvnw -q test -Dtest=ArchitectureTest` |
 | start | `./mvnw spring-boot:run` |
+| start für Systemtests | `./mvnw -q spring-boot:run -Dspring-boot.run.profiles=e2e -Dspring-boot.run.arguments=--server.port={port}` |
+
+**Systemtest-Modus** (Profil `e2e`, nur anlegen, wenn `fabric.yaml` eine Rolle `systemtest` hat): Vorlage `templates/TestdatenController.java` nach `src/main/java/{bp}/shared/adapter/test/` kopieren. `POST /test/reset` leert die Datenbank; die Vorlage gilt für H2, bei `postgres` die Tabellen mit `TRUNCATE ... CASCADE` leeren. Braucht ein Szenario ein Datum, im selben Profil eine stellbare `Clock` mit `POST /test/uhr`. Diese Zugänge tragen immer `@Profile("e2e")`, das Profil wird nie produktiv aktiviert.
 
 ## 8. Optionen (`stack.backend.options`)
 
@@ -123,5 +139,6 @@ Gerüst unter `stack.backend.path`, ohne Internetgenerator:
 | `basePackage` | **Pflicht** | Wurzelpaket |
 | `java` | `25` | Java-Version (`maven.compiler.release`) |
 | `springBoot` | aktuelle stabile Version | Version des Parent-POM |
+| `cucumber` | aktuelle stabile Version | Version von `cucumber-bom` |
 | `database` | `h2` | `h2` (In-Memory, Entwicklung) oder `postgres` |
 | `persistence` | `jpa` | derzeit nur `jpa` |
