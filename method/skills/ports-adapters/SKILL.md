@@ -1,6 +1,6 @@
 ---
 name: ports-adapters
-description: Ports & Adapters (hexagonale Architektur): Schichten, Abhängigkeitsregel, Driving und Driven Ports, Adapter und deren automatische Prüfung. Nutzen beim Festlegen der Ports im Modell, beim Implementieren oder Reviewen von Code-Struktur und Abhängigkeiten.
+description: "Ports & Adapters (hexagonale Architektur): Schichten, Abhängigkeitsregel, Driving und Driven Ports, Adapter und deren automatische Prüfung. Nutzen beim Festlegen der Ports im Modell, beim Implementieren oder Reviewen von Code-Struktur und Abhängigkeiten."
 ---
 
 # Ports & Adapters

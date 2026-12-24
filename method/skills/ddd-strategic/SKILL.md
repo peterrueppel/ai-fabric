@@ -1,6 +1,6 @@
 ---
 name: ddd-strategic
-description: Strategisches Domain-Driven Design: Fachdomäne erkunden, Ubiquitous Language aufbauen, Subdomänen klassifizieren, Bounded Contexts schneiden und eine Context Map erstellen. Nutzen in der Discover-Phase oder wenn Kontextgrenzen, Glossar oder Beziehungen zwischen Kontexten geklärt werden.
+description: "Strategisches Domain-Driven Design: Fachdomäne erkunden, Ubiquitous Language aufbauen, Subdomänen klassifizieren, Bounded Contexts schneiden und eine Context Map erstellen. Nutzen in der Discover-Phase oder wenn Kontextgrenzen, Glossar oder Beziehungen zwischen Kontexten geklärt werden."
 ---
 
 # Strategisches DDD

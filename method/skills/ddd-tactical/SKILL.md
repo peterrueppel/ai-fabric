@@ -1,6 +1,6 @@
 ---
 name: ddd-tactical
-description: Taktisches Domain-Driven Design: Aggregate, Entities, Value Objects, Invarianten, Commands, Domain Events, Domain Services, Repositories und Read Models innerhalb eines Bounded Context modellieren. Nutzen beim Ausarbeiten oder Prüfen eines model.yaml und bei Fragen, wo eine Regel hingehört.
+description: "Taktisches Domain-Driven Design: Aggregate, Entities, Value Objects, Invarianten, Commands, Domain Events, Domain Services, Repositories und Read Models innerhalb eines Bounded Context modellieren. Nutzen beim Ausarbeiten oder Prüfen eines model.yaml und bei Fragen, wo eine Regel hingehört."
 ---
 
 # Taktisches DDD
