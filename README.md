@@ -21,7 +21,7 @@ Eine Sammlung von Claude-Code-Plugins, die **Prozess**, **Methodik** und **Techn
 | Plugin | Inhalt | Kennt |
 |---|---|---|
 | `fabric-process` | Skill `delivery-process`; Agents `domain-modeler`, `implementer`, `reviewer`; Commands `/discover`, `/design-context`, `/implement-slice`, `/verify` | Methodik-Artefakte, `fabric.yaml` |
-| `fabric-method` | Skills `ddd-strategic`, `ddd-tactical`, `ports-adapters`, `domain-model` (Schema, Validator, Binding-Vertrag), `rest-api-contract`; Hook validiert jedes geschriebene `model.yaml` | nichts |
+| `fabric-method` | Skills `ddd-strategic`, `ddd-tactical`, `ubiquitous-language` (Policy, Prüfskript), `ports-adapters`, `domain-model` (Schema, Validator, Binding-Vertrag), `rest-api-contract`; Hooks validieren jedes geschriebene `model.yaml` und prüfen jede geschriebene Datei auf verbotene Begriffe | nichts |
 | `tech-<binding>` | ein Skill `<binding>`, der alle 8 Abschnitte des Binding-Vertrags beantwortet, plus Vorlagen für die Architekturprüfung | Methodik |
 
 ## Ein Projekt an die Fabrik anschließen
@@ -63,5 +63,6 @@ Dann `/discover` starten. Alles unter `domain/` entsteht im Dialog.
 ```bash
 scripts/check-layering.sh                                                    # Schichtregeln der Fabrik
 python3 method/skills/domain-model/scripts/validate_model.py <projekt>/domain/contexts
+python3 method/skills/ubiquitous-language/scripts/check_language.py <projekt>  # Fachsprache gegen das Glossar
 claude plugin validate .                                                     # Plugin- und Marketplace-Manifeste
 ```

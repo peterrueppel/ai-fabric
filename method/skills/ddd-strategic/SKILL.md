@@ -10,7 +10,7 @@ Ziel: Die Fachdomäne so zerlegen, dass jeder Bounded Context ein in sich stimmi
 ## Vorgehen
 
 1. **Domäne erzählen lassen.** Mit Domain Storytelling oder Event Storming arbeiten: Welche fachlichen Ereignisse passieren (Vergangenheitsform: „Medium ausgeliehen“)? Wer löst sie aus? Was muss vorher gelten? Fragen stellen statt annehmen, nur wenige Fragen pro Runde.
-2. **Sprache sammeln.** Jeden Fachbegriff ins Glossar: Begriff, Kontext, Bedeutung, Abgrenzung, Beispiel. Bedeutet ein Begriff in zwei Bereichen Unterschiedliches, ist das ein starker Hinweis auf eine Kontextgrenze. Dann gibt es **zwei Einträge**, je einer pro Kontext.
+2. **Sprache sammeln.** Jeden Fachbegriff ins Glossar: Begriff, Kontext, Bedeutung, Abgrenzung, Beispiel. Bedeutet ein Begriff in zwei Bereichen Unterschiedliches, ist das ein starker Hinweis auf eine Kontextgrenze. Dann gibt es **zwei Einträge**, je einer pro Kontext. Nennt jemand mehrere Wörter für dasselbe, eines auswählen lassen und die anderen unter „Verbotene Begriffe“ eintragen (Policy im Skill `ubiquitous-language`).
 3. **Subdomänen klassifizieren.**
    - `core`: Wettbewerbsvorteil, hier lohnt sich das reichhaltige Modell.
    - `supporting`: notwendig, fachspezifisch, aber kein Differenzierungsmerkmal.
@@ -38,16 +38,13 @@ Standard dieser Fabrik: **Published Language über Domain Events plus ACL im Dow
 
 ## Vorlagen
 
-**glossary.md**
-```markdown
-| Begriff | Kontext | Bedeutung | Nicht zu verwechseln mit |
-|---|---|---|---|
-```
+**glossary.md**: Tabellen „Begriffe“, „Akteure“ und „Verbotene Begriffe“, Format im Skill `ubiquitous-language`.
 
 **context-map.md**: Liste der Kontexte mit Klassifikation und Verantwortung, dann eine Tabelle der Beziehungen (Upstream, Downstream, Muster, ausgetauschte Events) und ein Mermaid-Diagramm (`flowchart LR`).
 
 ## Fertig, wenn
 - jeder Kontext eine Klassifikation und einen Satz Verantwortung hat,
 - jeder Begriff im Glossar genau einem Kontext zugeordnet ist (oder bewusst mehreren, mit getrennter Bedeutung),
+- das Prüfskript aus `ubiquitous-language` keine Fehler meldet und kein Synonym geduldet wird,
 - jede Beziehung ein Muster und die ausgetauschten Events nennt,
 - für jeden Kontext ein `model.yaml` existiert, das validiert (siehe Skill `domain-model`).

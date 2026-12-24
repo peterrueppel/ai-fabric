@@ -50,10 +50,10 @@ docs/decisions/              # Architekturentscheidungen (ADR), nummeriert
 
 | Phase | Command | Ergebnis | Gate (alles muss erfüllt sein) |
 |---|---|---|---|
-| 1. Discover | `/discover` | Glossar, Context Map, Modellgerüst je Kontext | Fertig-Kriterien aus `ddd-strategic`; Validator ohne Fehler |
-| 2. Design | `/design-context <Kontext>` | vollständiges `model.yaml`, Szenarien in `notes.md`, `contracts/openapi/<kontext>.yaml` | Validator ohne Fehler, Warnungen begründet; jeder Command hat Szenarien; API-Vertrag deckt alle exponierten Operationen ab |
-| 3. Implement | `/implement-slice <Kontext> <Operation>` | vertikaler Slice durch alle Rollen des Stacks | Tests grün; Architekturprüfung grün; jede geprüfte Invariante hat einen Test |
-| 4. Verify | `/verify` | Prüfbericht | Validator, Build, Tests und Architekturprüfung aller Bindings grün; Review ohne offene Muss-Befunde |
+| 1. Discover | `/discover` | Glossar, Context Map, Modellgerüst je Kontext | Fertig-Kriterien aus `ddd-strategic`; Validator und Sprachprüfung ohne Fehler |
+| 2. Design | `/design-context <Kontext>` | vollständiges `model.yaml`, Szenarien in `notes.md`, `contracts/openapi/<kontext>.yaml` | Validator und Sprachprüfung ohne Fehler, Warnungen begründet; keine offenen Begriffe; jeder Command hat Szenarien; API-Vertrag deckt alle exponierten Operationen ab |
+| 3. Implement | `/implement-slice <Kontext> <Operation>` | vertikaler Slice durch alle Rollen des Stacks | Tests grün; Architekturprüfung grün; Sprachprüfung ohne Fehler; jede geprüfte Invariante hat einen Test |
+| 4. Verify | `/verify` | Prüfbericht | Validator, Sprachprüfung, Build, Tests und Architekturprüfung aller Bindings grün; Review ohne offene Muss-Befunde |
 
 Phasen dürfen iterieren: Zeigt die Implementierung eine Modelllücke, **zuerst das Modell ändern** (Phase 2), dann den Code. Das Modell ist die Quelle der Wahrheit, Code folgt ihm.
 
@@ -69,4 +69,5 @@ Ein Slice ist **eine** Operation eines Driving Ports (Command oder Query), durch
 1. Vorher `fabric.yaml` lesen.
 2. Die in `method` gelisteten Skills sind maßgeblich für *wie modelliert und strukturiert* wird, das Binding für *wie es im Stack aussieht*.
 3. Entscheidungen, die vom Standard abweichen, als ADR unter `docs/decisions/` festhalten.
-4. Commits pro Slice mit Nachricht `<kontext>: <Operation>`.
+4. Die Policy `fabric-method:ubiquitous-language` gilt in jeder Phase und unabhängig von der Liste `method`. „Sprachprüfung“ meint ihr Prüfskript. Über neue, geänderte und verbotene Begriffe entscheidet der Mensch.
+5. Commits pro Slice mit Nachricht `<kontext>: <Operation>`.
