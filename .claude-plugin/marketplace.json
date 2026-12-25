@@ -29,6 +29,11 @@
       "description": "Technik-Binding: Frontend in Angular mit TypeScript"
     },
     {
+      "name": "tech-flutter",
+      "source": "./tech/flutter",
+      "description": "Technik-Binding: Frontend als Flutter-App für Android und iOS, optional mit lokalem Bestand und Abgleich"
+    },
+    {
       "name": "tech-playwright",
       "source": "./tech/playwright",
       "description": "Technik-Binding: Systemtests der Gherkin-Akzeptanztests im Browser mit Playwright"

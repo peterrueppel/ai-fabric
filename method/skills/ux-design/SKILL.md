@@ -43,7 +43,7 @@ freigegeben: <Datum>   # erst bei der Freigabe eintragen
 # UX <Kontext>
 
 ## Akteure und Ziele
-| Akteur | Ziel | Nutzungssituation (Gerät, Häufigkeit, Zeitdruck) |
+| Akteur | Ziel | Nutzungssituation (Gerät, Häufigkeit, Zeitdruck, Verbindung) |
 
 ## Seiten
 | Seite | Zweck | Operationen | Erreichbar über |
@@ -60,6 +60,7 @@ Rückmeldungen, Bestätigungen, Listen, Formulare, Umgang mit Fehlern.
 
 - Eine Seite darf mehrere Operationen vereinen, und eine Operation darf ohne eigene Seite auskommen (z. B. als Aktion in einer Liste). Maßgeblich ist der Ablauf des Akteurs.
 - Jede Seite gehört zu genau einem Kontext. Andere Kontexte werden über Navigation erreicht.
+- **Ohne Verbindung:** Soll ein Akteur Operationen ohne Verbindung zum Backend nutzen können, nennt `ux.md` unter „Gemeinsame Muster“ diese Operationen, wie alt Angaben sein dürfen und was der Akteur über noch nicht übertragene Eingaben erfährt. Jede betroffene Spezifikation bekommt den Zustand „ohne Verbindung“ und beschreibt für jeden `failsWith`-Fehler, wie er erscheint, wenn er erst bei der späteren Übertragung auftritt.
 - Hat ein anderer Kontext schon eine freigegebene `ux.md`, deren Muster übernehmen oder die Abweichung als Entscheidung begründen.
 
 ## Spezifikation je Operation

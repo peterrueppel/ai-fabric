@@ -4,7 +4,7 @@ Ein Technik-Binding ist ein Plugin `tech-<binding>` mit einem Skill `<binding>`.
 
 Ein Binding hat eine Rolle:
 - **backend**: setzt Domäne, Anwendung und Adapter eines Kontexts um.
-- **frontend**: setzt eine Benutzungsoberfläche um, die die Driving Ports des Backends über den API-Vertrag nutzt.
+- **frontend**: setzt eine Benutzungsoberfläche um, die die Driving Ports des Backends über den API-Vertrag nutzt. Sie läuft im Browser oder als installierte Anwendung auf einem Gerät.
 - **systemtest**: führt die Akzeptanztests gegen das laufende Gesamtsystem aus. Es beantwortet dieselben Abschnitte, bezogen auf den Testcode: Werte in Szenarien (1), Ablage von Schritten und Seiten (2), Trennung vom Anwendungscode (3), Schnitt nach Kontexten (4), Nutzung des Vertrags (5).
 
 ## 1. Typ-Mapping (Pflicht für alle Rollen)
@@ -14,6 +14,7 @@ Für jeden primitiven Typ (`string`, `text`, `integer`, `decimal`, `boolean`, `d
 Tabelle: Modellelement → Ort im Code (Verzeichnis/Paket) → Konstrukt.
 - backend: Aggregate, Entity, Value Object, Identity, Enum, Invariante, Command, Event, fachlicher Fehler, Domain Service, Read Model, Query, Driving Port, Driven Port (repository/gateway/publisher), Driving Adapter (API, Event-Konsument), Driven Adapter.
 - frontend: Read Model, Command-Parameter, Driving Port (als Port im Frontend), HTTP-Adapter, Seiten und Komponenten. Welche Seiten es gibt und welche Operationen sie vereinen, bestimmt die UX-Spezifikation (`konzeption/ux/<kontext>/ux.md`, Skill `ux-design`), nicht das Binding.
+- frontend, **lokaler Bestand**: Verlangt die UX-Spezifikation Operationen, die ohne Verbindung zum Backend nutzbar sind, gibt das Binding an, wo der lokale Bestand der Read Models, die Warteschlange noch nicht übertragener Commands und der Abgleich liegen. Der Bestand ist ein Driven Port des Frontends, der Abgleich ein Anwendungsfall. Fachregeln setzt weiterhin das Backend durch: Ein beim Abgleich abgelehnter Command wird so gezeigt, wie es die UX-Spezifikation vorgibt. Ein Binding ohne lokalen Bestand sagt das ausdrücklich.
 
 ## 3. Abhängigkeitsregel und ihre Durchsetzung
 Wie die Regeln aus dem Skill `ports-adapters` in diesem Stack **automatisch geprüft** werden (Architekturtest oder Lint-Regel), mit einer Vorlage, die das Binding mitliefert. Ein Binding ohne automatische Prüfung erfüllt den Vertrag nicht.
@@ -28,7 +29,7 @@ Den Vertrag aus dem Skill `rest-api-contract` (`umsetzung/contracts/openapi/<kon
 - frontend: **konsumiert** ihn, DTO-Typen werden aus ihm abgeleitet.
 
 ## 6. Tests
-Welche Testarten auf welcher Ebene (Domäne ohne Framework, Anwendungsfall mit Fake-Ports, Adapter-Integrationstests, API-Vertragstest), Testnamen in der Fachsprache. Jede Invariante (`INV-n`) und jeder `failsWith`-Fehler bekommt mindestens einen Test, dessen Name oder Kommentar die ID nennt. Im frontend sind auch die Zustände und Fehler der UX-Spezifikation Testfälle.
+Welche Testarten auf welcher Ebene (Domäne ohne Framework, Anwendungsfall mit Fake-Ports, Adapter-Integrationstests, API-Vertragstest), Testnamen in der Fachsprache. Jede Invariante (`INV-n`) und jeder `failsWith`-Fehler bekommt mindestens einen Test, dessen Name oder Kommentar die ID nennt. Im frontend sind auch die Zustände und Fehler der UX-Spezifikation Testfälle, mit lokalem Bestand auch der Abgleich (übertragen, abgelehnt, Verbindung bricht ab).
 
 **Akzeptanztests** (`konzeption/stories/<kontext>/<operation>/acceptance-tests/*.feature`, Skill `user-stories`):
 - backend: führt die Feature-Dateien **unverändert und an ihrem Ablageort** an den Driving Ports aus, als Teil des Befehls **test**. Es laufen die Stories der umgesetzten Operationen. Undefinierte Schritte, fehlgeschlagene Szenarien und eine Auswahl ohne Szenarien lassen den Lauf scheitern. Das Binding nennt Werkzeug, Vorlage, Ablage der Schrittdefinitionen und wie eine Story in den Lauf aufgenommen wird.
@@ -40,7 +41,7 @@ Wie ein leeres Projekt angelegt wird und die Befehle für **build**, **test**, *
 
 Für Systemtests zusätzlich:
 - backend: Befehl **start für Systemtests** (wählbarer Port) und ein **Systemtest-Modus**, der den Bestand zurücksetzen und bei Bedarf die Uhr stellen lässt. Außerhalb dieses Modus gibt es diese Zugänge nicht.
-- frontend: Befehl **start für Systemtests** mit wählbarem Port und wählbarer Backend-Adresse.
+- frontend: Befehl **start für Systemtests** mit wählbarer Backend-Adresse und, falls die Oberfläche über einen Port ausgeliefert wird, wählbarem Port.
 
 ## 8. Optionen
 Welche Schlüssel das Binding unter `stack.<rolle>.options` in `fabric.yaml` versteht (z. B. Versionen, Basispaket, Persistenz) und ihre Standardwerte.

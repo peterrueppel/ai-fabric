@@ -13,8 +13,8 @@ Eine Sammlung von Claude-Code-Plugins, die **Prozess**, **Methodik** und **Techn
             └──────┬───────────────▲───────┘
          erzeugt   │               │ Vertrag (tech-binding-contract.md)
             ┌──────▼──────┐   ┌────┴──────────────────────────┐
- Projekt:   │ Modell      │──▶│ tech-java-spring, tech-angular │ ──▶ Code
-            │ API-Vertrag │   │ (später: tech-react, tech-node-ts)
+ Projekt:   │ Modell      │──▶│ tech-java-spring, tech-angular,│ ──▶ Code
+            │ API-Vertrag │   │ tech-flutter, tech-playwright  │
             │ UX          │   │
             └─────────────┘   └───────────────────────────────┘
 ```
@@ -77,6 +77,8 @@ Dann `/discover` starten. Alles unter `konzeption/domain/` entsteht im Dialog. `
 **Protokoll:** Jeder Schritt und jede Entscheidung, deine wie die von Claude, steht mit Alternativen und Grund in `protokolle/<Datum>.md` im Projekt. Das gilt automatisch, sobald `fabric-process` aktiv ist und eine `fabric.yaml` existiert. Dieses Repo führt selbst ein Protokoll, der Hook ist dafür in `.claude/settings.json` eingebunden.
 
 **Systemtests:** In `fabric.yaml` die Rolle `systemtest` mit `binding: playwright` eintragen und `tech-playwright@ai-fabric` aktivieren. Dann laufen die Akzeptanztests je Slice auch im Browser gegen das Gesamtsystem.
+
+**App statt Browser:** `stack.frontend.binding: flutter` und `tech-flutter@ai-fabric` aktivieren. Das Binding führt die Akzeptanztests selbst an der Oberfläche aus und hält auf Wunsch der UX-Spezifikation einen lokalen Bestand für die Nutzung ohne Verbindung. Ein Systemtest-Binding für Apps gibt es noch nicht.
 
 **Anderer Stack:** in `fabric.yaml` das Binding tauschen und das Plugin aktivieren. **Andere Domäne:** neues Projekt mit denselben drei Dateien.
 
