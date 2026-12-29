@@ -8,6 +8,7 @@ Aufruf:
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path, PurePosixPath
 
@@ -18,6 +19,7 @@ except ImportError as exc:  # pragma: no cover
     sys.exit(0 if "--hook" in sys.argv else 1)
 
 CODE = "umsetzung"
+ENTRY = re.compile(r"backend|frontend(-[a-z0-9]+)*|systemtest")
 LAYOUT = {
     CODE: ("contracts", "backend", "frontend"),
     "konzeption": ("domain", "docs", "stories", "ux"),
@@ -35,6 +37,8 @@ def deviations(root: Path) -> list[str]:
     except (OSError, UnicodeDecodeError, yaml.YAMLError, AttributeError) as exc:
         return errors + [f"FEHLER   fabric.yaml: nicht lesbar ({exc})"]
     for role, path in paths.items():
+        if not ENTRY.fullmatch(str(role)):
+            errors.append(f"FEHLER   fabric.yaml: stack.{role} ist kein Stack-Eintrag (backend, frontend, frontend-<name>, systemtest)")
         parts = PurePosixPath(path).parts
         if len(parts) < 2 or parts[0] != CODE or ".." in parts:
             errors.append(f"FEHLER   fabric.yaml: stack.{role}.path '{path}' liegt nicht unter {CODE}/")

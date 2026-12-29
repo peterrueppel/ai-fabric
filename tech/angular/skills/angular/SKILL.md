@@ -54,7 +54,7 @@ src/app/
 | `failsWith` | Facade bildet Problem-Details-`type` auf eine Fehlerart ab; Texte aus der UX-Spezifikation in `ui/fehlertexte.ts` |
 | Invariante | optional als reine Prüffunktion in `domain` (Benutzerführung), Name nennt die ID |
 
-Lokaler Bestand: Dieses Binding hält keinen. Verlangt die UX-Spezifikation Operationen ohne Verbindung, als Lücke melden.
+Lokaler Bestand: Dieses Binding hält keinen. Verlangt die UX-Spezifikation Operationen ohne Verbindung, als Lücke melden. Einen Kontext ohne Backend bietet dieses Binding nicht an, auch das als Lücke melden.
 
 Konventionen: Standalone Components, `inject()`, Signals, `ChangeDetectionStrategy.OnPush`, eingebauter Control Flow (`@if`, `@for`), typisierte Reactive Forms. Fachbegriffe aus dem Modell 1:1 in Namen und Texten verwenden.
 

@@ -34,6 +34,11 @@
       "description": "Technik-Binding: Frontend als Flutter-App für Android und iOS, optional mit lokalem Bestand und Abgleich"
     },
     {
+      "name": "tech-wear-compose",
+      "source": "./tech/wear-compose",
+      "description": "Technik-Binding: Frontend als eigenständige Uhren-App für Wear OS mit Kotlin und Compose for Wear OS"
+    },
+    {
       "name": "tech-playwright",
       "source": "./tech/playwright",
       "description": "Technik-Binding: Systemtests der Gherkin-Akzeptanztests im Browser mit Playwright"

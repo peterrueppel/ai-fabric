@@ -68,7 +68,7 @@ Konventionen: Zustand über `ChangeNotifier` und `ListenableBuilder`, Abhängigk
 - Der Controller liest **immer** aus dem Bestand und legt Commands in die Warteschlange. Er kennt den Zustand der Verbindung nicht.
 - `{Port}Abgleich` (Anwendungsfall) überträgt die Warteschlange in der Reihenfolge der Eingabe über den `{Port}Port` und holt danach die Read Models neu. Er läuft beim Start der App, wenn eine Verbindung entsteht, und auf Wunsch des Akteurs.
 - Lehnt das Backend einen Command beim Abgleich ab, bleibt er mit seinem `failsWith`-Fehler im Bestand, bis die Oberfläche ihn wie in der UX-Spezifikation gezeigt hat. Bricht die Verbindung ab, bleibt der Rest der Warteschlange unverändert.
-- Der Bestand ist ein Zwischenspeicher für Angaben des Backends. **Angaben, die das Gerät nie verlassen sollen, deckt er nicht ab:** Das Modell kennt bisher keinen Kontext, der nur auf dem Gerät lebt. Verlangt ein Projekt das, als Lücke melden und nicht im Binding lösen.
+- Der Bestand ist ein Zwischenspeicher für Angaben des Backends. **Angaben, die das Gerät nie verlassen sollen, deckt er nicht ab:** Einen Kontext ohne Backend, der ganz auf dem Gerät lebt, bietet dieses Binding nicht an. Verlangt ein Projekt das, als Lücke melden und per ADR des Projekts regeln.
 
 ## 3. Abhängigkeitsregel und ihre Durchsetzung
 

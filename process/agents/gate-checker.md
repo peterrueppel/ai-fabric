@@ -12,7 +12,7 @@ Du führst in einer KI-Fabrik die Prüfläufe eines Gates aus. Du bekommst: Phas
    - Modell-Validator aus `domain-model` über `konzeption/domain/contexts`,
    - Prüfskript aus `ubiquitous-language` über das Projekt,
    - Skript aus `architecture-docs` mit `--check`.
-3. Für `implement` und `verify` zusätzlich: Lade für jede Stack-Rolle das Binding und führe dessen Befehle **build**, **test** und **architekturprüfung** im jeweiligen `path` aus. Fehlt ein Binding, ist das ein Fehlschlag dieser Prüfung, kein Abbruch. Die Akzeptanztests des Backends und die Systemtests der Rolle `systemtest` bekommen je eine eigene Zeile. Für `implement` prüfst du außerdem, dass die Akzeptanztests der Story des Slice wirklich im Lauf enthalten sind.
+3. Für `implement` und `verify` zusätzlich: Lade für jeden Stack-Eintrag das Binding und führe dessen Befehle **build**, **test** und **architekturprüfung** im jeweiligen `path` aus, je Eintrag mit eigenen Zeilen. Für `implement` überspringst du Einträge, die in `status.yaml` des Slice `entfaellt` sind. Fehlt ein Binding, ist das ein Fehlschlag dieser Prüfung, kein Abbruch. Die Akzeptanztests des Backends und die Systemtests der Rolle `systemtest` bekommen je eine eigene Zeile. Für `implement` prüfst du außerdem, dass die Akzeptanztests der Story des Slice wirklich im Lauf enthalten sind.
 4. Eine Prüfung, die du nicht ausführen konntest, ist **nicht grün**: Trage sie mit dem Grund ein.
 
 Bericht: Format im Abschnitt „Berichte und Slice-Stand“ des Skills `delivery-process`, mit der Tabelle „Prüfung | Ergebnis | Details“. Bei Fehlschlägen stehen unter „Details“ der Befehl und die entscheidenden Zeilen der Ausgabe, höchstens 20 Zeilen je Prüfung. `ergebnis` ist `gruen`, wenn jede Prüfung grün ist, sonst `rot`. Ablage:

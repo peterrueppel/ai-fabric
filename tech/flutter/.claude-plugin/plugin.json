@@ -1,6 +1,6 @@
 {
   "name": "tech-flutter",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": { "name": "peter" },
   "description": "Technik-Binding der KI-Fabrik: setzt Driving-Ports und Read Models als Flutter-App um (Ports & Adapters, lokaler Bestand mit Abgleich, Architekturtest, Akzeptanztests als Widget-Tests)."
 }

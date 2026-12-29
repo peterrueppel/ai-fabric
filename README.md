@@ -14,8 +14,8 @@ Eine Sammlung von Claude-Code-Plugins, die **Prozess**, **Methodik** und **Techn
          erzeugt   │               │ Vertrag (tech-binding-contract.md)
             ┌──────▼──────┐   ┌────┴──────────────────────────┐
  Projekt:   │ Modell      │──▶│ tech-java-spring, tech-angular,│ ──▶ Code
-            │ API-Vertrag │   │ tech-flutter, tech-playwright  │
-            │ UX          │   │
+            │ API-Vertrag │   │ tech-flutter, tech-wear-compose│
+            │ UX          │   │ tech-playwright                │
             └─────────────┘   └───────────────────────────────┘
 ```
 
@@ -81,6 +81,8 @@ Dann `/discover` starten. Alles unter `konzeption/domain/` entsteht im Dialog. `
 **Systemtests:** In `fabric.yaml` die Rolle `systemtest` mit `binding: playwright` eintragen und `tech-playwright@ai-fabric` aktivieren. Dann laufen die Akzeptanztests je Slice auch im Browser gegen das Gesamtsystem.
 
 **App statt Browser:** `stack.frontend.binding: flutter` und `tech-flutter@ai-fabric` aktivieren. Das Binding führt die Akzeptanztests selbst an der Oberfläche aus und hält auf Wunsch der UX-Spezifikation einen lokalen Bestand für die Nutzung ohne Verbindung. Ein Systemtest-Binding für Apps gibt es noch nicht.
+
+**Zweite Oberfläche:** Neben `stack.frontend` einen Eintrag `stack.frontend-<name>` mit eigenem Binding und `path: umsetzung/frontend-<name>` anlegen, etwa `frontend-uhr` mit `binding: wear-compose` und `tech-wear-compose@ai-fabric` für eine Uhren-App (Wear OS). Die Oberfläche bekommt ihre eigene UX-Spezifikation unter `konzeption/ux/<kontext>/<name>/` (`/design-ux <Kontext> <Operation> <name>`) und bietet nur an, was ihre `ux.md` nennt. `/implement-slice` baut sie mit, auch nachträglich für schon umgesetzte Operationen.
 
 **Anderer Stack:** in `fabric.yaml` das Binding tauschen und das Plugin aktivieren. **Andere Domäne:** neues Projekt mit denselben drei Dateien.
 

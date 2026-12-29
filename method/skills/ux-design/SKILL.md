@@ -23,7 +23,8 @@ konzeption/ux/<kontext-kleingeschrieben>/
 ├── ux.md                          # Seiten, Navigation, Muster und Entscheidungen des Kontexts
 ├── <operation>.md                 # Spezifikation je Operation (kebab-case, z. B. medium-ausleihen.md)
 ├── <operation>.html               # freigegebener klickbarer Entwurf
-└── <operation>.variante-<x>.html  # nur während der Abstimmung
+├── <operation>.variante-<x>.html  # nur während der Abstimmung
+└── <name>/                        # nur bei mehreren Oberflächen: dieselben Dateien für die Oberfläche <name>
 ```
 
 `ux.md` und jede Spezifikation beginnen mit ihrem Status:
@@ -37,7 +38,17 @@ freigegeben: <Datum>   # erst bei der Freigabe eintragen
 
 **Freigabe verfällt:** Ändern sich Akteur, Parameter, `failsWith` oder das Ergebnis (`returns`, Read Model) einer Operation, geht ihre Spezifikation zurück auf `entwurf`. Dasselbe gilt für `ux.md` und jede Spezifikation, die inhaltlich geändert wird. Reine Tippfehlerkorrekturen sind ausgenommen.
 
-## ux.md (je Kontext)
+## Mehrere Oberflächen
+
+Ein Projekt kann dieselben Operationen über mehrere Oberflächen anbieten, etwa für verschiedene Geräte. Welche es gibt, steht in `fabric.yaml`. Die Dateien der **Hauptoberfläche** liegen direkt im Verzeichnis des Kontexts, die jeder **weiteren Oberfläche** im Unterverzeichnis `<name>/`.
+
+- Jede Oberfläche hat ihre eigene `ux.md`, eigene Spezifikationen und Entwürfe und wird einzeln freigegeben. Die Freigabe der einen gilt nicht für die andere, und sie verfällt für alle, wenn sich die Operation im Modell ändert.
+- Die Hauptoberfläche bietet jede Operation mit menschlichem Akteur an. Ausnahme ist ein Kontext, den es nur auf einer weiteren Oberfläche gibt (Skill `delivery-process`): Für ihn gibt es keine `ux.md` der Hauptoberfläche. Eine weitere Oberfläche bietet nur an, was zu ihrer Nutzungssituation passt: Ihre `ux.md` ordnet diese Operationen unter „Seiten“ zu und nennt unter „Nicht angeboten“ die übrigen mit Grund. Was dort nicht zugeordnet ist, wird für diese Oberfläche nicht gebaut.
+- Vom Gerät her entwerfen, nicht die Hauptoberfläche verkleinern: Größe und Form der Anzeige, Eingabemittel, Dauer eines Blicks und Verbindung stehen unter „Akteure und Ziele“ und begründen den Seitenschnitt.
+- Texte, Begriffe und die Bedeutung von Zuständen und Fehlern bleiben über alle Oberflächen gleich. Weicht eine Oberfläche ab (z. B. ein kürzerer Fehlertext), steht das als Entscheidung in ihrer `ux.md`.
+- Verweist ein Ausweg auf eine Operation, die diese Oberfläche nicht anbietet, sagt der Text, wo sie zu finden ist.
+
+## ux.md (je Kontext und Oberfläche)
 
 ```markdown
 # UX <Kontext>
@@ -53,6 +64,9 @@ Einstieg und Wege zwischen den Seiten.
 
 ## Gemeinsame Muster
 Rückmeldungen, Bestätigungen, Listen, Formulare, Umgang mit Fehlern.
+
+## Nicht angeboten
+Nur bei einer weiteren Oberfläche: | Operation | Grund |
 
 ## Entscheidungen
 | Datum | Entscheidung | Verworfene Alternativen | Grund |
@@ -93,7 +107,7 @@ Besonderheiten dieses Ablaufs, z. B. Fokus nach dem Absenden.
 **Fehler:** eine Zeile für **jeden** `failsWith`-Fehler, dazu ungültige Eingabe und „nicht gefunden“, falls möglich. Ein guter Text sagt, was los ist und was jetzt hilft: „Das Medium ist bereits ausgeliehen. Du kannst es vormerken.“ Der angebotene Ausweg muss als Operation existieren.
 
 ## Barrierefreiheit (Mindestmaß)
-- Vollständig mit der Tastatur bedienbar, Fokus sichtbar, Reihenfolge folgt dem Ablauf
+- Vollständig mit der Tastatur bedienbar, Fokus sichtbar, Reihenfolge folgt dem Ablauf. Hat das Gerät keine Tastatur, gilt das für seine Eingabemittel: Jede Aktion ist ohne Geste erreichbar, die Geschick oder Tempo verlangt, und Bedienflächen sind groß genug, um sie sicher zu treffen
 - Jedes Eingabefeld hat eine dauerhaft sichtbare Beschriftung
 - Bedeutung nie nur über Farbe, Textkontrast mindestens 4,5:1
 - Fehler stehen am betroffenen Element, Statusänderungen werden auch für Screenreader angekündigt
@@ -101,13 +115,14 @@ Besonderheiten dieses Ablaufs, z. B. Fokus nach dem Absenden.
 ## Entwürfe
 - Eine einzelne HTML-Datei ohne externe Abhängigkeiten, die sich direkt im Browser öffnen lässt. HTML ist hier nur das Zeichenmedium, **kein** Quellcode für die Umsetzung.
 - Bewusst schlicht: Aufbau, Ablauf und Texte zählen, nicht Farben und Schmuck.
+- Der Entwurf zeigt die Oberfläche in Größe und Form der Anzeige ihres Geräts, damit sichtbar wird, was auf einen Blick passt.
 - Realistische Beispieldaten in der Fachsprache, keine Blindtexte und keine echten Personendaten.
 - Ein klar abgesetzter Umschalter zeigt alle Zustände und Fehler. Er gehört nicht zum Entwurf und ist so beschriftet.
 - Varianten unterscheiden sich im **Bedienkonzept** (z. B. eigene Seite, Aktion in der Liste, geführte Schritte), nicht nur in der Anordnung.
 - Weichen Entwurf und Spezifikation voneinander ab, gilt die Spezifikation. Vor der Freigabe beide angleichen.
 
 ## Fertig-Kriterien
-- [ ] `ux.md` ist freigegeben und ordnet die Operation einer Seite zu
+- [ ] `ux.md` der Oberfläche ist freigegeben und ordnet die Operation einer Seite zu
 - [ ] Jeder Parameter ist eine Eingabe, vorbelegt oder ergibt sich nachvollziehbar aus dem Ablauf
 - [ ] Jede Angabe hat eine Quelle im Modell, keine offene Modelllücke
 - [ ] Alle Zustände und jeder `failsWith`-Fehler sind beschrieben und im Entwurf zu sehen
