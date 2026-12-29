@@ -23,7 +23,7 @@ except ImportError as exc:  # pragma: no cover
     sys.exit(0 if "--hook" in sys.argv else 1)
 
 GLOSSARY = Path("konzeption/domain/glossary.md")
-LOG_DIR = "protokolle"  # Protokolle zitieren verworfene Begriffe und werden nicht nachträglich geändert
+UNCHECKED_DIRS = ("protokolle", "berichte")  # zitieren verworfene Begriffe: Protokolle bleiben unverändert, Berichte nennen Befunde
 UMLAUTS = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue", "ß": "ss"})
 WORD_RE = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|[0-9]+")
 PATTERN_RE = re.compile(r"\*?(?:[A-Z]+(?![a-z])|[A-Z]?[a-z]+|[0-9]+)\*?")
@@ -168,7 +168,7 @@ def context_of(rel: Path, contexts: set[str]) -> str | None:
 
 
 def check_file(root: Path, rel: Path, g: Glossary, contexts: set[str]) -> None:
-    if rel == GLOSSARY or rel.parts[0] == LOG_DIR or not g.bans:
+    if rel == GLOSSARY or rel.parts[0] in UNCHECKED_DIRS or not g.bans:
         return
     ctx = context_of(rel, contexts)
     bans = [b for b in g.bans if b.applies_to(ctx)]

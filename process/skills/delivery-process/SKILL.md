@@ -56,6 +56,7 @@ umsetzung/
 ├── frontend/                       # Code des Frontend-Bindings (stack.frontend.path)
 └── e2e/                            # optional: Systemtests (stack.systemtest.path)
 protokolle/                         # Schritte und Entscheidungen je Tag (Skill decision-log)
+berichte/                           # Berichte der Agents und Stand je Slice (Abschnitt „Berichte und Slice-Stand“)
 ```
 
 Dieses Layout gilt für **jedes** Fabrik-Projekt und ist nicht konfigurierbar. Jeder `path` in `fabric.yaml` liegt unter `umsetzung/`. Prüfen:
@@ -80,13 +81,75 @@ Ein Hook führt die Prüfung bei jedem Sitzungsstart aus. Weicht ein Projekt ab,
 
 Phasen dürfen iterieren: Zeigt UX oder Implementierung eine Modelllücke, **zuerst das Modell ändern** (Phase 2), dann den Code. Das Modell ist die Quelle der Wahrheit, UX-Spezifikation und Code folgen ihm. Zeigt die Implementierung eine **UX-Lücke** (fehlender Zustand, unklarer Ablauf), zuerst die Spezifikation in Phase 3 ändern und neu freigeben.
 
+## Berichte und Slice-Stand
+Phasen übergeben ihre Ergebnisse über **Dateien**, nicht über den Gesprächsverlauf. Jede Phase kann deshalb in einer frischen Session beginnen. Die fachlichen Ergebnisse stehen unter `konzeption/` und `umsetzung/`, alles Übrige unter `berichte/`:
+
+```
+berichte/
+├── <kontext>/design.md                 # domain-modeler
+├── <kontext>/gate-design.md            # gate-checker, Phase Design
+├── <kontext>/<operation>/status.yaml   # Stand des Slice, schreibt nur die Hauptsession
+├── <kontext>/<operation>/<rolle>.md    # implementer, je Stack-Rolle
+├── <kontext>/<operation>/gate.md       # gate-checker, Phase Implement
+├── <kontext>/<operation>/review.md     # reviewer
+└── verify/                             # /verify: gate.md und review.md
+```
+
+`<kontext>` und `<operation>` werden wie unter `konzeption/stories/` geschrieben. Die Dateien werden versioniert und mit dem Slice committet. Jeder Lauf **ersetzt** seinen Bericht, der dauerhafte Nachweis ist das Protokoll.
+
+**Bericht eines Agents:**
+
+```markdown
+---
+agent: implementer            # domain-modeler | implementer | gate-checker | reviewer
+rolle: backend                # nur implementer
+kontext: verleih
+operation: MediumAusleihen    # entfällt bei Berichten je Kontext oder Projekt
+datum: 2026-03-14
+ergebnis: fertig              # fertig | luecke | abgebrochen; gate-checker: gruen | rot; reviewer: bestanden | muss-befunde
+---
+## Geänderte Dateien
+## Prüfungen
+| Prüfung | Ergebnis | Details |
+|---|---|---|
+## Entscheidungen und Annahmen
+| Wer | Entscheidung | Alternativen | Grund |
+|---|---|---|---|
+## Lücken
+```
+
+Leere Abschnitte weglassen. `Wer` ist `Claude` oder `Claude (Annahme)`. Unter „Lücken“ steht jede Modell- oder UX-Lücke mit einem Vorschlag, beim domain-modeler stehen dort offene Begriffe und zurückgesetzte UX-Freigaben. Der reviewer schreibt statt „Lücken“ die Abschnitte „Muss“, „Soll“ und „Kann“. Fehlgeschlagene Prüfungen nennen unter „Details“ die entscheidenden Zeilen der Ausgabe, nicht die ganze Ausgabe.
+
+Ein Agent **antwortet nur** mit dem Pfad seines Berichts, dem `ergebnis` und einem Satz. Die Hauptsession liest aus dem Bericht, was sie braucht, und übernimmt die Entscheidungen ins Protokoll.
+
+**Stand eines Slice** (`status.yaml`):
+
+```yaml
+kontext: verleih
+operation: MediumAusleihen
+rollen:
+  backend: fertig             # offen | fertig | luecke | entfaellt
+  frontend: offen
+  systemtest: entfaellt
+review: offen                 # offen | muss-befunde | bestanden
+gate: offen                   # offen | erfuellt
+offen:                        # was vor dem Weiterarbeiten zu klären oder zu beheben ist
+  - art: modellluecke         # modellluecke | ux-luecke | muss-befund | pruefung
+    text: <ein Satz>
+    bericht: backend.md
+aktualisiert: 2026-03-14
+```
+
+`/implement-slice` legt die Datei an, schreibt sie nach jedem Agent fort und setzt mit einer vorhandenen Datei dort fort, wo sie steht. Ein erledigter Eintrag unter `offen` wird entfernt. Die Phasen Discover, Design und UX brauchen keine Statusdatei: Ihr Stand steht in Glossar, `notes.md`, dem Status der UX-Spezifikation und den Prüfskripten.
+
 ## Vertikaler Slice
 Ein Slice ist **eine** Operation eines Driving Ports (Command oder Query), durchgängig umgesetzt: Domäne → Anwendungsfall → Driven Adapter → API → Frontend, mit Tests auf jeder Ebene und, falls der Stack eine Rolle `systemtest` hat, dem Systemtest der Story. Slices sind die Einheit für Planung, Review und Commit.
 
 ## Rollen (Agents dieses Plugins)
 - **domain-modeler**: arbeitet Modelle aus und prüft sie (Phase 2)
 - **implementer**: setzt einen Slice für genau eine Stack-Rolle um (Phase 4)
-- **reviewer**: prüft gegen Modell, Methodik, Vertrag und UX-Spezifikation (Phasen 4 und 5), ändert selbst nichts
+- **gate-checker**: führt die Prüfläufe eines Gates aus (Phasen 2, 4 und 5), bewertet und ändert nichts
+- **reviewer**: prüft gegen Modell, Methodik, Vertrag und UX-Spezifikation (Phasen 4 und 5), ändert außer seinem Bericht nichts
 
 ## Regeln für jede Phase
 1. Vorher `fabric.yaml` lesen.
@@ -95,6 +158,7 @@ Ein Slice ist **eine** Operation eines Driving Ports (Command oder Query), durch
 4. Die Policy `fabric-method:ubiquitous-language` gilt in jeder Phase und unabhängig von der Liste `method`. „Sprachprüfung“ meint ihr Prüfskript. Über neue, geänderte und verbotene Begriffe entscheidet der Mensch.
 5. `fabric-method:ux-design` gilt unabhängig von der Liste `method`, sobald der Stack eine Rolle `frontend` hat. Über die Freigabe entscheidet der Mensch, Agents setzen `status: freigegeben` nie.
 6. `fabric-method:user-stories` gilt unabhängig von der Liste `method`: Nach der Analyse hat jede Operation eine Story mit Akzeptanztests. Ändert sich das Modell, folgen Story und Tests.
-7. Jeden Schritt und jede Entscheidung von Mensch und Claude gemäß `fabric-process:decision-log` unter `protokolle/` festhalten. Das übernimmt die Hauptsession, auch für die Ergebnisse der Agents.
+7. Jeden Schritt und jede Entscheidung von Mensch und Claude gemäß `fabric-process:decision-log` unter `protokolle/` festhalten. Das übernimmt die Hauptsession, auch für die Entscheidungen aus den Berichten der Agents.
 8. `fabric-method:architecture-docs` gilt unabhängig von der Liste `method`: `konzeption/docs/architektur/` wird aus dem Modell erzeugt, nie von Hand geändert und mit der Modelländerung zusammen committet. „Architekturdokumentation aktuell“ meint ihr Skript mit `--check`.
 9. Commits pro Slice mit Nachricht `<kontext>: <Operation>`.
+10. Agents schreiben ihr Ergebnis als Bericht unter `berichte/` und antworten kurz. Lange Ausgaben von Build und Tests gehören nicht in die Hauptsession, Prüfläufe übernimmt der Agent gate-checker.

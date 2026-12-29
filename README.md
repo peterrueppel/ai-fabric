@@ -21,7 +21,7 @@ Eine Sammlung von Claude-Code-Plugins, die **Prozess**, **Methodik** und **Techn
 
 | Plugin | Inhalt | Kennt |
 |---|---|---|
-| `fabric-process` | Skills `delivery-process`, `decision-log` (Projektprotokoll); Agents `domain-modeler`, `implementer`, `reviewer`; Commands `/discover`, `/design-context`, `/design-ux`, `/implement-slice`, `/verify`; Hooks sichern das Protokoll ab und prüfen beim Sitzungsstart das Projekt-Layout | Methodik-Artefakte, `fabric.yaml` |
+| `fabric-process` | Skills `delivery-process`, `decision-log` (Projektprotokoll); Agents `domain-modeler`, `implementer`, `gate-checker`, `reviewer`; Commands `/discover`, `/design-context`, `/design-ux`, `/implement-slice`, `/verify`; Hooks sichern das Protokoll ab und prüfen beim Sitzungsstart das Projekt-Layout | Methodik-Artefakte, `fabric.yaml` |
 | `fabric-method` | Skills `ddd-strategic`, `ddd-tactical`, `ubiquitous-language` (Policy, Prüfskript), `ports-adapters`, `domain-model` (Schema, Validator, Binding-Vertrag), `rest-api-contract`, `ux-design` (Seiten, Bedienung, Entwürfe), `user-stories` (Stories mit Gherkin-Akzeptanztests), `architecture-docs` (erzeugte Architekturdokumentation); Hooks validieren jedes geschriebene `model.yaml`, erzeugen daraus die Dokumentation neu und prüfen jede geschriebene Datei auf verbotene Begriffe | nichts |
 | `tech-<binding>` (Rollen backend, frontend, systemtest) | ein Skill `<binding>`, der alle 8 Abschnitte des Binding-Vertrags beantwortet, plus Vorlagen für Architekturprüfung und Akzeptanztests | Methodik |
 
@@ -53,7 +53,7 @@ Dann `/discover` starten. Alles unter `konzeption/domain/` entsteht im Dialog. `
 
 **Architekturdokumentation:** Unter `konzeption/docs/architektur/` liegen Kontextdiagramm, Bausteinsicht Ebene 0 und je Bounded Context eine Bausteinsicht mit Kernklassen und allen Ports. Sie wird aus dem Modell erzeugt und bei jeder Modelländerung aktualisiert. Nicht von Hand ändern. Für ein bestehendes Projekt einmal das Skript unter „Prüfen“ ohne `--check` ausführen.
 
-**Verzeichnisstruktur:** In jedem Projekt gleich und nicht konfigurierbar. Im Root bleiben nur `fabric.yaml`, `CLAUDE.md`, `README.md` und `protokolle/`.
+**Verzeichnisstruktur:** In jedem Projekt gleich und nicht konfigurierbar. Im Root bleiben nur `fabric.yaml`, `CLAUDE.md`, `README.md`, `protokolle/` und `berichte/`.
 
 | Verzeichnis | Inhalt |
 |---|---|
@@ -75,6 +75,8 @@ Dann `/discover` starten. Alles unter `konzeption/domain/` entsteht im Dialog. `
 5. Architekturdokumentation neu erzeugen, dann `/verify`. Alte Protokolleinträge bleiben unverändert.
 
 **Protokoll:** Jeder Schritt und jede Entscheidung, deine wie die von Claude, steht mit Alternativen und Grund in `protokolle/<Datum>.md` im Projekt. Das gilt automatisch, sobald `fabric-process` aktiv ist und eine `fabric.yaml` existiert. Dieses Repo führt selbst ein Protokoll, der Hook ist dafür in `.claude/settings.json` eingebunden.
+
+**Berichte:** Agents schreiben ihr Ergebnis nach `berichte/` und antworten der Hauptsession nur kurz. Je Slice hält `berichte/<kontext>/<operation>/status.yaml` den Stand fest. Du kannst deshalb zwischen den Phasen und auch mitten in einem Slice mit `/clear` oder in einer neuen Sitzung weitermachen: `/implement-slice` setzt am Stand fort. Bestehende Projekte brauchen keine Umstellung, das Verzeichnis entsteht mit dem nächsten Lauf.
 
 **Systemtests:** In `fabric.yaml` die Rolle `systemtest` mit `binding: playwright` eintragen und `tech-playwright@ai-fabric` aktivieren. Dann laufen die Akzeptanztests je Slice auch im Browser gegen das Gesamtsystem.
 

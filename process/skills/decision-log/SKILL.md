@@ -10,7 +10,7 @@ Das Protokoll beantwortet später: **Was wurde wann getan, wer hat was entschied
 Ablage: `protokolle/<JJJJ-MM-TT>.md`, eine Datei je Tag, neueste Einträge **unten**. Fehlt Datei oder Verzeichnis, anlegen. Die Dateien werden mit versioniert.
 
 ## Wer schreibt, wann
-- Nur die **Hauptsession** schreibt. Agents melden eigene Entscheidungen und Annahmen in ihrer Antwort, die Hauptsession übernimmt sie.
+- Nur die **Hauptsession** schreibt. Agents halten eigene Entscheidungen und Annahmen in ihrem Bericht unter `berichte/` fest (Skill `delivery-process`), die Hauptsession übernimmt sie von dort und vergibt die Nummern.
 - Ein Eintrag je Arbeitsrunde, vor dem Abschluss der Antwort. Auch eine Entscheidung ohne Dateiänderung bekommt einen Eintrag. Reine Auskunftsfragen nicht.
 - Vor einem Commit schreiben, damit der Eintrag im selben Commit landet. Den Hash nicht nachtragen, er steht in der Versionsgeschichte.
 
