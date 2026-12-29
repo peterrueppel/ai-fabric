@@ -21,7 +21,7 @@ Eine Sammlung von Claude-Code-Plugins, die **Prozess**, **Methodik** und **Techn
 
 | Plugin | Inhalt | Kennt |
 |---|---|---|
-| `fabric-process` | Skills `delivery-process`, `decision-log` (Projektprotokoll); Agents `domain-modeler`, `implementer`, `gate-checker`, `reviewer`; Commands `/discover`, `/design-context`, `/design-ux`, `/implement-slice`, `/verify`; Hooks sichern das Protokoll ab und prüfen beim Sitzungsstart das Projekt-Layout | Methodik-Artefakte, `fabric.yaml` |
+| `fabric-process` | Skills `delivery-process`, `decision-log` (Projektprotokoll); Agents `domain-modeler`, `implementer`, `gate-checker`, `reviewer`; Commands `/discover`, `/design-context`, `/design-ux`, `/implement-slice`, `/verify`; Hooks sichern das Protokoll ab, prüfen beim Sitzungsstart das Projekt-Layout und lassen `reviewer` und `gate-checker` nur ihren Bericht schreiben | Methodik-Artefakte, `fabric.yaml` |
 | `fabric-method` | Skills `ddd-strategic`, `ddd-tactical`, `ubiquitous-language` (Policy, Prüfskript), `ports-adapters`, `domain-model` (Schema, Validator, Binding-Vertrag), `rest-api-contract`, `ux-design` (Seiten, Bedienung, Entwürfe), `user-stories` (Stories mit Gherkin-Akzeptanztests), `architecture-docs` (erzeugte Architekturdokumentation); Hooks validieren jedes geschriebene `model.yaml`, erzeugen daraus die Dokumentation neu und prüfen jede geschriebene Datei auf verbotene Begriffe | nichts |
 | `tech-<binding>` (Rollen backend, frontend, systemtest) | ein Skill `<binding>`, der alle 8 Abschnitte des Binding-Vertrags beantwortet, plus Vorlagen für Architekturprüfung und Akzeptanztests | Methodik |
 

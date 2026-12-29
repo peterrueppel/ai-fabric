@@ -120,7 +120,7 @@ ergebnis: fertig              # fertig | luecke | abgebrochen; gate-checker: gru
 
 Leere Abschnitte weglassen. `Wer` ist `Claude` oder `Claude (Annahme)`. Unter „Lücken“ steht jede Modell- oder UX-Lücke mit einem Vorschlag, beim domain-modeler stehen dort offene Begriffe und zurückgesetzte UX-Freigaben. Der reviewer schreibt statt „Lücken“ die Abschnitte „Muss“, „Soll“ und „Kann“. Fehlgeschlagene Prüfungen nennen unter „Details“ die entscheidenden Zeilen der Ausgabe, nicht die ganze Ausgabe.
 
-Ein Agent **antwortet nur** mit dem Pfad seines Berichts, dem `ergebnis` und einem Satz. Die Hauptsession liest aus dem Bericht, was sie braucht, und übernimmt die Entscheidungen ins Protokoll.
+Ein Agent **antwortet nur** mit dem Pfad seines Berichts, dem `ergebnis` und einem Satz. Die Hauptsession liest aus dem Bericht, was sie braucht, und übernimmt die Entscheidungen ins Protokoll. Ein Hook stellt sicher, dass reviewer und gate-checker mit ihren Schreibwerkzeugen nur ihren Bericht schreiben. Schreibzugriffe über Befehle erkennt er nicht, dafür gilt die Anweisung der Agents.
 
 **Stand eines Slice** (`status.yaml`):
 
