@@ -20,5 +20,6 @@ __pycache__/
 *.pyc
 dist/
 build/
+.gradle/
 
 tmp/*
